@@ -43,7 +43,7 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: `npm run lint` in `npm test` v `frontend/`
   - Commit: `feat: oblikovanje in validacija storitev`
 
-- [ ] **T7 – Komponenta `ServiceList` in profil salona** (SK-7, SK-8)
+- [x] **T7 – Komponenta `ServiceList` in profil salona** (SK-7, SK-8)
   - Datoteke: `frontend/src/components/service-list.tsx` (nova), `frontend/src/pages/(auth)/salon-profile.tsx`
   - Razdelek *Storitve in cenik* prikaže `ServiceList`, prazno stanje *»Salon še nima objavljenih storitev«* ostane za salon brez storitev.
   - Preverjanje: `npm run lint`, `npm test` in `npm run build` v `frontend/`

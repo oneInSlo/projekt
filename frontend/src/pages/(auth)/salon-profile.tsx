@@ -3,6 +3,7 @@ import { cn } from "cn"
 import { Link, useParams } from "react-router"
 import { AppSidebar } from "../../components/app-sidebar"
 import { ProfileSection } from "../../components/profile-section"
+import { ServiceList } from "../../components/service-list"
 import { buttonVariants } from "../../components/ui/button"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../components/ui/sidebar"
 import { useAuth } from "../../context/AuthContext"
@@ -138,7 +139,13 @@ function SalonProfileContent({ salon }: { salon: SalonProfileData }) {
           </dl>
         </ProfileSection>
 
-        <ProfileSection title="Storitve in cenik" emptyText="Salon še nima objavljenih storitev" isEmpty />
+        <ProfileSection
+          title="Storitve in cenik"
+          emptyText="Salon še nima objavljenih storitev"
+          isEmpty={!salon.services?.length}
+        >
+          <ServiceList services={salon.services ?? []} />
+        </ProfileSection>
 
         <ProfileSection title="Delovni čas" emptyText="Delovni čas ni objavljen" isEmpty />
 
