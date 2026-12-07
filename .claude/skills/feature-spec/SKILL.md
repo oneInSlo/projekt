@@ -17,11 +17,18 @@ Delo poteka v štirih fazah. **Po vsaki od faz 1–3 se ustavi in počakaj, da u
 ## 1. spec.md – KAJ in ZAKAJ (brez tehničnih podrobnosti)
 
 Uporabi predlogo `templates/spec.md`. Vsebuje:
-- povezavo na uporabniško zgodbo (US-xx) in vloge,
+- glavo kot tabelo (uporabniška zgodba, vloge, stanje), kot v predlogi,
 - obseg (kaj je vključeno) in **izven obsega** (kaj namerno ne delamo),
 - funkcionalne zahteve (Z-1, Z-2, …),
 - sprejemne kriterije v obliki *Ko … potem …*, vsak preverljiv s testom ali ročno (SK-1, SK-2, …),
 - odprta vprašanja za uporabnika.
+
+**Obseg drži majhen – brez »praznih« tabel.** Ne predlagaj novih tabel, stolpcev ali migracij za podatke, ki jih ta funkcionalnost ne vnaša (ni končne točke ali UI za vnos). Če zgodba zahteva prikaz podatkov, ki v sistemu še ne obstajajo:
+- v obsegu predvidi **prazno stanje** razdelka,
+- podatke in njihov vnos premakni v **Izven obsega** in navedi, katera specifikacija/zgodba jih bo dodala (npr. »storitve: 002, US-04«),
+- Z- in SK- napiši tako, da preverjajo prazno stanje, ne neobstoječih podatkov.
+
+Shemo spremeni samo funkcionalnost, ki podatke tudi ustvarja. Če nisi prepričan, kam podatek spada, to zapiši kot odprto vprašanje, ne kot predlog nove tabele.
 
 ## 2. plan.md – KAKO
 
