@@ -15,7 +15,7 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: `npm run lint` in `npm test` v `backend/`
   - Commit: `feat: končni točki za storitve salona`
 
-- [ ] **T3 – Poti `/my-salon/services` in test routerja** (SK-1, SK-6)
+- [x] **T3 – Poti `/my-salon/services` in test routerja** (SK-1, SK-6)
   - Datoteke: `backend/src/routes/salon.routes.js`, `backend/tests/salon.routes.test.js`
   - `router.get` in `router.post("/my-salon/services", authenticateToken, …)` pred `/:id`.
   - Testi: prvi handler GET in POST `/my-salon/services` je `authenticateToken`; GET `/my-salon/services` je registriran pred GET `/:id`; obstoječi testi ostanejo zeleni.
