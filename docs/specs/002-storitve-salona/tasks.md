@@ -56,10 +56,21 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: `npm run lint`, `npm test` in `npm run build` v `frontend/`
   - Commit: `feat: stran za objavo storitev salona`
 
-- [ ] **T9 – Ročno preverjanje (Playwright MCP)** (SK-1–SK-10)
+- [x] **T9 – Ročno preverjanje (Playwright MCP)** (SK-1–SK-10)
   - Pogoj: uporabnica zažene bazo (z migracijo 008), backend (`:3000`) in frontend (`:5173`) ter da testna računa vodje salona (s salonom) in stranke.
   - Scenariji: vodja doda storitev in jo vidi v seznamu (SK-1); napake obrazca za naziv, trajanje (0, 481), ceno (-1, 3 decimalke) in kategorijo – podatki ostanejo (SK-2–SK-5); zahteva mimo frontenda (`fetch` v brskalniku) z neveljavnim telesom vrne 400; stranka na `/dashboard/services` preusmerjena, `POST` s strankinim žetonom vrne 403 (SK-6); storitev na profilu salona z nazivom, kategorijo, trajanjem in ceno, profil drugega salona je brez nje (SK-7); profil salona brez storitev (SK-8); ustavljena baza → sporočilo o napaki (SK-9); dve storitvi z enakim nazivom (SK-10); konzola brez napak.
   - Scenariji, za katere v lokalni bazi ni podatkov, se označijo kot nepreverjeni.
+  - Rezultat (2026-12-07, Edge prek Playwright MCP, lokalna baza s štirimi saloni; vodja salona NailZ in stranka):
+    - SK-1: vodja prek postavke *»Storitve«* odpre `/dashboard/services`, doda *Gel lak* (60 min, 35 €); prikaže se *»Storitev »Gel lak« je objavljena.«*, storitev je v seznamu, obrazec je počiščen.
+    - SK-2–SK-5 (obrazec): prazen obrazec prikaže vse štiri napake pri poljih; trajanje 481 in cena `10,555` prikažeta napaki, vneseni podatki ostanejo.
+    - SK-2–SK-5 (API, `fetch` v brskalniku z žetonom vodje): naziv iz presledkov in s 151 znaki, trajanje 0 in 481, cena -1, 10.555 in `"abc"`, brez kategorije → 400 s sporočili iz plana; neobstoječa kategorija 9999 → 400 `Invalid category_id`; brez žetona → 401.
+    - SK-6: stranka na `/dashboard/services` je preusmerjena na `/dashboard`, v stranski vrstici nima postavke *»Storitve«*; GET in POST s strankinim žetonom → 403 (tudi z neveljavnim telesom).
+    - SK-7: profil NailZ prikaže obe storitvi z nazivom, kategorijo, trajanjem in ceno (*»35,00 €«*, *»42,50 €«*); profil PrettyNails storitev NailZ ne prikaže.
+    - SK-8: profil PrettyNails prikaže *»Salon še nima objavljenih storitev«*, konzola brez napak.
+    - SK-9: baza ni bila ustavljena; odgovor `/salons/my-salon/services` je bil prestrežen v brskalniku (`page.route`, 500). Nalaganje prikaže *»Storitev ni bilo mogoče naložiti. Poskusite znova.«*, oddaja prikaže `Internal server error` in vneseni podatki ostanejo. 500 na backendu pokrivajo unit testi.
+    - SK-10: druga storitev *Gel lak* (90 min, 42,50 €, Trajni lak) je sprejeta; obe sta v seznamu in na profilu.
+    - Napake v konzoli: samo namerno zavrnjene zahteve (400/401/403/500) in znana napaka Base UI `nativeButton` na *»Ogled profila«* v `dashboard.tsx` (izven obsega, zabeležena v 001).
+    - Opažanje: nova storitev se v seznamu na strani storitev doda na konec; po ponovnem nalaganju je seznam razvrščen po kategoriji in nazivu (kot na profilu).
 
 - [ ] **T10 – Dokumentacija**
   - Datoteke: `docs/07-pregled-projekta.md` (vrstica v *Posodobitve po prevzemu*; razdelki 1–3 ostanejo nespremenjeni), `docs/specs/002-storitve-salona/tasks.md` (odkljukane naloge)
