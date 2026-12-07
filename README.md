@@ -81,6 +81,45 @@ Naložene salonske fotografije se lokalno shranijo v `backend/uploads/`. Ta mapa
 
 Migracije so razvrščene po datotekah in se izvajajo samo enkrat; ob naslednjem zagonu `node scripts/migrate.js` preskoči že izvedene migracije.
 
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)**. Navodila, kontekst, ponovljivi postopki in varnostne omejitve so v repozitoriju, zato agent lahko dela samostojno.
+
+### Zagon
+
+1. Namestite Claude Code (zahteva Node.js 18+ in račun Claude):
+
+   ```bash
+   npm install -g @anthropic-ai/claude-code
+   ```
+
+2. Namestite odvisnosti backenda in frontenda (`npm ci` v `backend/` in `frontend/`), da delujeta lint hook in testi.
+3. V korenu projekta zaženite agenta:
+
+   ```bash
+   claude
+   ```
+
+4. Ob prvem zagonu odobrite MCP strežnik `playwright` iz `.mcp.json`. Povezavo preverite z ukazom `/mcp` v Claude Code ali s `claude mcp list` v terminalu.
+5. Za preverjanje v brskalniku (Playwright MCP) morata teči backend in frontend (glej [Namestitev in zagon](#namestitev-in-zagon)).
+
+Primer naloge za agenta: *»Razvij US-03 po skillu feature-spec.«*
+
+### Datoteke za agenta
+
+| Datoteka / mapa | Namen |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Glavna navodila: ukazi za namestitev, zagon, lint in teste, struktura projekta, konvencije, pravilo »lint in testi pred oddajo«, omejitve. |
+| [`CLAUDE.md`](CLAUDE.md) | Vstopna točka za Claude Code; vključi `AGENTS.md` (`@AGENTS.md`). |
+| [`.claude/settings.json`](.claude/settings.json) | Varnostne omejitve (`deny`: `.env`, zasebni ključi, urejanje obstoječih migracij, `rm -rf`, `git push --force` …; `ask`: workflowi, nova migracija, odvisnosti, commit/push) in hook. |
+| [`.claude/hooks/lint-changed-file.mjs`](.claude/hooks/lint-changed-file.mjs) | Hook, ki po vsakem urejanju datoteke zažene ESLint (backend) ali oxlint (frontend) za spremenjeno datoteko. |
+| [`.claude/skills/`](.claude/skills) | Ponovljivi postopki: `feature-spec` (spec → plan → tasks → implementacija), `add-api-endpoint`, `write-tests`, `write-adr`. |
+| [`.mcp.json`](.mcp.json) | MCP strežniki: `playwright` (brskalnik za preverjanje UI, omejen na `localhost:5173` in `localhost:3000`). |
+| [`docs/specs/`](docs/specs) | Specifikacije funkcionalnosti, razvitih z agentom (`spec.md`, `plan.md`, `tasks.md`). |
+| [`docs/`](docs) | Uporabniške zgodbe, podatkovni model, ADR-ji in pregled projekta (glej spodaj). |
+
+Konfiguracija `.mcp.json` je pripravljena za Windows (`cmd /c npx …`). Na macOS in Linuxu odstranite `"cmd", "/c"` in kot ukaz uporabite neposredno `npx`.
+
 ## Dokumentacija
 
 - [Zasnova rešitve](docs/01-zasnova-resitve.md)

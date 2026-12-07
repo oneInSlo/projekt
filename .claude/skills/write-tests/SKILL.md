@@ -1,0 +1,92 @@
+---
+name: write-tests
+description: Pisanje Vitest testov po konvencijah projekta NailBabe – unit testi Express kontrolerjev z mockDb/mockRes in testi frontend API klienta z mockanim fetch. Uporabi, ko dodajaš ali spreminjaš kontroler, middleware ali funkcijo v frontend/src/lib, ali ko uporabnik prosi za teste.
+---
+
+# Pisanje testov
+
+Testi ne potrebujejo baze ali strežnika – vse zunanje odvisnosti so mockane.
+
+## Backend (`backend/tests/<ime>.test.js`)
+
+Kontroler kličeš neposredno z lažnim `req` in `res`. Pomočniki v `tests/helpers.js`:
+
+- `mockRes()` – `res.status`, `res.json`, `res.cookie`, `res.clearCookie` so `vi.fn()` in vračajo `res`.
+- `mockDb(...results)` – vrne `{ query }`; vsak argument je rezultat **zaporednega** klica `query` (`{ rows: [...] }`) ali `Error` za zavrnjen klic.
+
+```js
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { getThing } from '../src/controllers/thing.controller.js';
+import { mockRes, mockDb } from './helpers.js';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('getThing', () => {
+  it('returns the thing when it exists', async () => {
+    const db = mockDb({ rows: [{ id: 'a', name: 'X' }] });
+    const res = mockRes();
+
+    await getThing({ params: { id: 'a' }, user: { id: 'u1' }, db }, res);
+
+    expect(db.query.mock.calls[0][1]).toEqual(['a']);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({ thing: { id: 'a', name: 'X' } });
+  });
+
+  it('returns 500 when the database query fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = mockRes();
+
+    await getThing({ params: { id: 'a' }, db: mockDb(new Error('db down')) }, res);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+  });
+});
+```
+
+Konvencije:
+- En `describe` na funkcijo, opisi `it(...)` v angleščini, v sedanjiku (`returns 404 when …`).
+- Struktura arrange → act → assert, ločena s praznimi vrsticami.
+- Pri SQL preverjaj **parametre** (`db.query.mock.calls[i][1]`) in ključne dele poizvedbe (`toContain`), ne celotnega niza.
+- Ko kontroler logira napako, utišaj `console.error` z `vi.spyOn(...).mockImplementation`.
+- Kontrolerji kot polje (`[uploadSalonImage, handler]`) – testiraj zadnji element: `const handler = createSalon.at(-1)`.
+- Za `withTransaction` uporabi `vi.mock('../src/config/db.js', …)`.
+
+**Obvezni primeri za vsako končno točko** (izpusti samo tiste, ki za točko niso mogoči, npr. 404 pri seznamu):
+1. uspešen primer (200/201) s preverjenimi SQL parametri in telesom odgovora,
+2. neveljaven vhod → 400,
+3. ni prijave ali ni dovoljeno → 401/403 (pri zaščitenih točkah),
+4. vir ne obstaja → 404,
+5. napaka baze → 500.
+
+## Frontend (`frontend/src/**/<ime>.test.ts`)
+
+Test leži ob datoteki. `fetch` je mockan z `vi.stubGlobal` (glej `src/lib/api.test.ts`):
+
+```ts
+const jsonResponse = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } })
+
+it("requests the salon by id", async () => {
+  fetchMock.mockResolvedValue(jsonResponse({ salon: { id: "a" } }))
+
+  await getSalon("a", "token")
+
+  const [url, init] = fetchMock.mock.calls[0]
+  expect(String(url)).toMatch(/\/salons\/a$/)
+  expect(init?.headers).toMatchObject({ Authorization: "Bearer token" })
+})
+```
+
+Okolje testov je `node` (ni DOM) – testiraj logiko in API klient, ne renderiranja komponent.
+
+## Zagon
+
+```bash
+cd backend && npm test          # ali npm run test:coverage
+cd frontend && npm test
+```
+
+Test, ki pade, popravi v kodi – ne prilagajaj pričakovanj testa, razen če je test sam napačen (to omeni uporabniku).
