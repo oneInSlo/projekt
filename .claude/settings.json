@@ -25,11 +25,6 @@
       "Edit(**/.env.production)",
       "Edit(**/*.pem)",
       "Edit(**/*.key)",
-      "Write(**/.env)",
-      "Write(**/.env.local)",
-      "Write(**/.env.development)",
-      "Write(**/.env.production)",
-      "Edit(**/db/migrations/**)",
       "Bash(cat *.env)",
       "Bash(cat *.env.local)",
       "Bash(cat *.env.production)",
@@ -51,9 +46,8 @@
       "PowerShell(git clean -f*)"
     ],
     "ask": [
-      "Write(**/db/migrations/**)",
+      "Edit(**/db/migrations/**)",
       "Edit(**/.github/workflows/**)",
-      "Write(**/.github/workflows/**)",
       "Edit(**/.env.example)",
       "Edit(**/docker-compose.yml)",
       "Edit(**/Dockerfile)",

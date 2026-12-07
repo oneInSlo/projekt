@@ -92,12 +92,11 @@ Pravila veljajo na dveh ravneh in so uveljavljena v `.claude/settings.json`.
 ### Prepovedano – tudi s potrditvijo ne (`deny`)
 
 - Branje in urejanje skrivnosti: `.env`, `.env.local`, `.env.development`, `.env.production`, `*.pem`, `*.key`, `id_rsa*`. Imena spremenljivk najdeš v `backend/.env.example` in `frontend/.env.example`. Če je potrebna nova spremenljivka, jo dodaj v `.env.example` in povej uporabniku, katero vrednost naj vpiše v `.env`.
-- Urejanje obstoječih migracij v `backend/db/migrations/` (že so izvedene na produkcijski bazi). Spremembo sheme vedno naredi z novo migracijo.
 - Nevarni ukazi: `rm -rf`, `git push --force` / `-f`, `git reset --hard`, `git clean -f`, `DROP` prek `psql`.
 
 ### Samo z izrecno potrditvijo uporabnika (`ask`)
 
-- Nova migracija `backend/db/migrations/NNN_opis.sql`.
+- Vse v `backend/db/migrations/`. Dovoljena je samo **nova** migracija `NNN_opis.sql`; obstoječih migracij ne urejaj nikoli, ker so že izvedene na produkcijski bazi – spremembo sheme vedno naredi z novo migracijo. (Claude Code pri pravilih ne loči novih in obstoječih datotek, zato pri potrditvi uporabnik preveri, da gre za novo datoteko.)
 - `.github/workflows/` – CI/CD cevovod in deploy.
 - Konfiguracija okolja: `.env.example`, `docker-compose.yml`, `backend/Dockerfile`.
 - Konfiguracija agenta: `.claude/settings.json`, `.mcp.json`.

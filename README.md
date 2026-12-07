@@ -120,7 +120,7 @@ Primer naloge za agenta: *»Razvij US-03 po skillu feature-spec.«*
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Glavna navodila: ukazi za namestitev, zagon, lint in teste, struktura projekta, konvencije, pravilo »lint in testi pred oddajo«, omejitve. |
 | [`CLAUDE.md`](CLAUDE.md) | Vstopna točka za Claude Code; vključi `AGENTS.md` (`@AGENTS.md`). |
-| [`.claude/settings.json`](.claude/settings.json) | Varnostne omejitve (`deny`: `.env`, zasebni ključi, urejanje obstoječih migracij, `rm -rf`, `git push --force` …; `ask`: workflowi, nova migracija, odvisnosti, commit/push) in hook. |
+| [`.claude/settings.json`](.claude/settings.json) | Varnostne omejitve (`deny`: `.env`, zasebni ključi, `rm -rf`, `git push --force` …; `ask`: migracije, workflowi, odvisnosti, commit/push) in hook. |
 | [`.claude/hooks/lint-changed-file.mjs`](.claude/hooks/lint-changed-file.mjs) | Hook, ki po vsakem urejanju datoteke zažene ESLint (backend) ali oxlint (frontend) za spremenjeno datoteko. |
 | [`.claude/skills/`](.claude/skills) | Ponovljivi postopki: `feature-spec` (spec → plan → tasks → implementacija), `add-api-endpoint`, `write-tests`, `write-adr`. |
 | [`.mcp.json`](.mcp.json) | MCP strežniki: `playwright` (brskalnik za preverjanje UI, omejen na `localhost:5173` in `localhost:3000`). |
