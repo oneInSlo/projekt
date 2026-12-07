@@ -36,7 +36,7 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: `npm run lint` in `npm test` v `frontend/`
   - Commit: `feat: API klient za storitve salona`
 
-- [ ] **T6 – Oblikovanje in validacija storitev** (SK-2–SK-5, SK-7)
+- [x] **T6 – Oblikovanje in validacija storitev** (SK-2–SK-5, SK-7)
   - Datoteke: `frontend/src/lib/services.ts` (nova), `frontend/src/lib/services.test.ts` (nova)
   - `formatServiceDuration`, `formatServicePrice` (`Intl.NumberFormat("sl-SI", EUR)`), `validateServiceForm` s slovenskimi sporočili in pretvorbo decimalne vejice.
   - Testi: `"60 min"`; `formatServicePrice("35.00")` → `"35,00\u00a0€"` (neprelomni presledek U+00A0), število in 0; `validateServiceForm` – veljaven vnos vrne `payload`, vsak neveljaven primer iz SK-2–SK-5 napako pri pravem polju, `"12,5"` → `12.5`.
