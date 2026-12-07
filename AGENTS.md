@@ -70,6 +70,7 @@ docs/                      # dokumentacija projekta (glej spodaj)
 - Datoteke komponent v kebab-case (`salon-card.tsx`), komponente v PascalCase, hooki `use-*.ts`.
 - Klici API-ja samo prek funkcij v `src/lib/api.ts` (z `apiFetch`) in tipov, ki so tam definirani.
 - UI gradniki iz `src/components/ui` (shadcn); stili s Tailwind razredi.
+- Povezava z videzom gumba je `<Link className={cn(buttonVariants({ … }))}>`, ne `<Button render={<Link />}>`: Base UI pri slednjem v konzoli javi napako `nativeButton`, `nativeButton={false}` pa povezavi da vlogo gumba. `cn` je obvezen, ker razrešuje konflikte razredov (npr. obroba pri `outline`). Obstoječi primer v `dashboard.tsx` (*»Ogled profila«*) je napačen – ne kopiraj ga.
 - Nove strani dodaj v `src/main.tsx`; strani za prijavljene znotraj `<ProtectedRoute />`.
 
 **Testi**

@@ -55,7 +55,7 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
     - SK-7: odgovor brez `manager_id`; stolpce artistov pokriva unit test (v bazi ni artistov).
     - Popravek med preverjanjem: *»Nazaj na iskanje«* je bil `Button` z `render={<Link />}`, kar je v konzoli sprožilo napako Base UI (`nativeButton`); zamenjan s pravim `Link` z razredi `cn(buttonVariants({ variant: "outline" }))`. Ista obstoječa napaka ostaja na *»Ogled profila«* v `dashboard.tsx` (izven obsega).
 
-- [ ] **T8 – Dokumentacija**
+- [x] **T8 – Dokumentacija**
   - Datoteke: `docs/07-pregled-projekta.md` (vrstica v *Posodobitve po prevzemu*; razdelki 1–3 ostanejo nespremenjeni), `docs/specs/001-profil-salona/tasks.md` (odkljukane naloge)
   - Commit: `docs: posodobljen pregled projekta za US-03`
 
