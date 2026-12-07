@@ -20,7 +20,10 @@ import { useAuth } from "../context/AuthContext"
 const NAV_ITEMS = [
   {
     title: "Salon Setup",
-    items: [{ title: "Invite nail artists", url: "/dashboard/invite" }],
+    items: [
+      { title: "Invite nail artists", url: "/dashboard/invite" },
+      { title: "Storitve", url: "/dashboard/services" },
+    ],
   },
 ]
 

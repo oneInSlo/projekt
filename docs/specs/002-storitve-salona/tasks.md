@@ -49,7 +49,7 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: `npm run lint`, `npm test` in `npm run build` v `frontend/`
   - Commit: `feat: prikaz storitev na profilu salona`
 
-- [ ] **T8 – Stran storitev za vodjo salona** (SK-1–SK-6, SK-9, SK-10)
+- [x] **T8 – Stran storitev za vodjo salona** (SK-1–SK-6, SK-9, SK-10)
   - Datoteke: `frontend/src/pages/(auth)/services.tsx` (nova), `frontend/src/main.tsx`, `frontend/src/components/app-sidebar.tsx`
   - Preusmeritev ne-vodij na `/dashboard`; vodja brez salona → *»Najprej ustvarite salon.«* s povezavo (`Link` + `cn(buttonVariants(…))`); obrazec z napakami pri poljih in napako API-ja, podatki ob napaki ostanejo, ob uspehu počiščen obrazec in nova storitev v seznamu; napaka nalaganja → *»Storitev ni bilo mogoče naložiti. Poskusite znova.«*
   - Pot `/dashboard/services` znotraj `<ProtectedRoute />`; postavka *»Storitve«* v stranski vrstici za vodjo salona.
