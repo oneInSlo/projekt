@@ -111,6 +111,14 @@ it("requests the salon by id", async () => {
 
 Okolje testov je `node` (ni DOM) – testiraj logiko in API klient, ne renderiranja komponent.
 
+**Oblikovanje z `Intl`:** `Intl.NumberFormat` (in `toLocaleString`) za `sl-SI` med zneskom in valuto vstavi **neprelomni presledek** (U+00A0), ne navadnega. V pričakovanju ga zapiši izrecno, sicer test pade, čeprav je izpis na videz enak:
+
+```ts
+expect(formatServicePrice("35.00")).toBe("35,00\u00a0€")
+```
+
+Po zapisu z `grep -nP '\x{00A0}'` preveri, da v datoteki ni nevidnega znaka.
+
 ## Zagon
 
 ```bash
