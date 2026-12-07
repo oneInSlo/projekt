@@ -8,7 +8,7 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: uporabnica požene `node scripts/migrate.js` v `backend/` na lokalni bazi
   - Commit: `feat: tabela storitev salona`
 
-- [ ] **T2 – Kontroler storitev s testi** (SK-1–SK-6, SK-9, SK-10)
+- [x] **T2 – Kontroler storitev s testi** (SK-1–SK-6, SK-9, SK-10)
   - Datoteke: `backend/src/controllers/service.controller.js` (nova), `backend/tests/service.controller.test.js` (nova)
   - `SERVICE_LIST_SQL` (izvožena), notranji `findManagerSalon(req)` (403), `getMySalonServices`, `createService` z validacijo po tabeli v planu, `23503` → 400 `Invalid category_id`, 500 s `console.error('<akcija> error:', error)`.
   - Testi: 201 s `salon.id` iz poizvedbe vodje in obrezanim nazivom; `salon_id` v telesu ignoriran; mejni primeri naziva (prazen, presledki, 150/151), trajanja (0, -5, 30.5, 481, `"abc"`, 1, 480), cene (manjka, -1, `"abc"`, `""`, 10.555, 1e9, 0, `"35.50"`), kategorije (manjka, 0, `"x"`, `23503`); 403 brez vstavljanja; enak naziv → 201; 500 za obe akciji; `getMySalonServices` 200 s parametrom `[salon.id]` in 403.
