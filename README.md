@@ -69,10 +69,10 @@ V prvem terminalu namestite backend odvisnosti, zaženite migracije in zaženite
 cd backend
 npm install
 node scripts/migrate.js
-node index.js
+npm run dev
 ```
 
-Backend privzeto posluša na `http://localhost:3000`. Preverite povezavo z bazo na `http://localhost:3000/health`.
+Backend privzeto posluša na `http://localhost:3000`. Preverite povezavo z bazo na `http://localhost:3000/health`. `npm run dev` zažene strežnik z `node --watch`, ki ga ob vsaki spremembi kode samodejno ponovno zažene; `npm start` (`node index.js`) ga zažene brez spremljanja sprememb.
 
 V drugem terminalu namestite frontend odvisnosti in zaženite Vite:
 
