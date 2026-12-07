@@ -109,7 +109,7 @@ Pravila veljajo na dveh ravneh in so uveljavljena v `.claude/settings.json`.
 
 ### Hook – samodejni lint
 
-Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`), `frontend/src/` (`.ts`, `.tsx`; brez `components/ui/`) ali `mcp-server/src/` (`.ts`) se zažene `eslint --fix` oziroma `oxlint --fix` za to datoteko (`.claude/hooks/lint-changed-file.mjs`). Če hook javi napako, jo popravi takoj.
+Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`), `frontend/src/` (`.ts`, `.tsx`; brez `components/ui/`) ali `mcp-server/src/` (`.ts`) se zažene `eslint --fix` oziroma `oxlint --fix --deny-warnings` za to datoteko (`.claude/hooks/lint-changed-file.mjs`); pri oxlintu so tudi opozorila napaka. Če hook javi napako, jo popravi takoj.
 
 ## Skills (`.claude/skills/`)
 
@@ -119,6 +119,8 @@ Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`), `frontend/src/` (`.ts`, 
 - `write-adr` – zapis nove arhitekturne odločitve.
 
 ## MCP (`.mcp.json`)
+
+Okoljske spremenljivke v `.mcp.json` vedno zapiši s privzeto vrednostjo `${VAR:-…}` (za poverilnice prazno: `${VAR:-}`): če spremenljivka brez privzete vrednosti ni nastavljena, Claude Code ne naloži celotnega `.mcp.json` in ne deluje noben strežnik.
 
 - `nailbabe` – lasten MCP strežnik iz `mcp-server/` (podrobnosti v `mcp-server/README.md`). Orodja `search_salons`, `get_salon`, `list_my_services` (branje, dovoljena brez vprašanja) in `create_service` (pisanje, vedno s potrditvijo uporabnika), vir `nailbabe://data-model`. Deluje v imenu ločenega agentovega računa (vodja salona s salonom); poverilnici `NAILBABE_AGENT_EMAIL` in `NAILBABE_AGENT_PASSWORD` sta samo v uporabnikovih okoljskih spremenljivkah – ne beri ju, ne izpisuj in ne zapisuj v datoteke. Potreben je tekoč backend (`:3000`) in `npm run build` v `mcp-server/` po vsaki spremembi strežnika (nato ponovna povezava v `/mcp`). Ob novi migraciji, ki spremeni tabele `salon`, `nail_artist`, `service`, `category` ali `regions`, posodobi `mcp-server/src/data-model.ts`.
 - `playwright` – brskalnik za preverjanje delovanja UI. Uporablja Microsoft Edge (`--browser msedge`), ker Chrome ni nujno nameščen; brskalnika ne nameščaj sam. Pred uporabo morata teči backend (`:3000`) in frontend (`:5173`) – zaženi ju uporabnik; če ne tečeta, ga prosi za zagon. Brskalnik sme dostopati samo do `localhost:5173` in `localhost:3000`, profil je začasen (`--isolated`). Za prijavo uporabi testni račun, ki ti ga da uporabnik – gesel ne zapisuj v datoteke.

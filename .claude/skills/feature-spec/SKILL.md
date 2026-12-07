@@ -34,7 +34,7 @@ Shemo spremeni samo funkcionalnost, ki podatke tudi ustvarja. Če nisi prepriča
 
 Uporabi `templates/plan.md`. Pred pisanjem preglej obstoječo kodo, ki jo boš spreminjal (kontrolerji, poti, `lib/api.ts`, `main.tsx`, migracije). Vsebuje:
 - spremembe baze (nova migracija? → **potrebna potrditev uporabnika**, glej AGENTS.md),
-- API končne točke (metoda, pot, avtorizacija, telo zahteve, odgovori in statusne kode),
+- API končne točke (metoda, pot, avtorizacija, telo zahteve, odgovori in statusne kode); obliko odgovora **obstoječe** končne točke, ki jo plan uporablja, prepiši iz kontrolerja (`res.status(...).json(...)`), ne sklepaj je iz imen poizvedb ali tabel,
 - spremembe frontenda (strani, komponente, poti),
 - testni načrt (kateri testi pokrijejo kateri SK),
 - tveganja in alternative.
@@ -55,6 +55,7 @@ Vrstni red: baza → backend + testi → `lib/api.ts` + testi → frontend → r
 - Ko so naloge končane: poženi celoten nabor ukazov iz razdelka *Pravilo pred oddajo spremembe* v AGENTS.md.
 - Če je mogoče, z MCP strežnikom `playwright` odpri `http://localhost:5173` in preveri glavni sprejemni kriterij.
 - V `docs/07-pregled-projekta.md` dodaj vrstico v tabelo razdelka *Posodobitve po prevzemu* (datum, povezava na spec, US-xx, kratek opis novega stanja). Razdelkov 1–3 ne spreminjaj.
+- Če je funkcionalnost spremenila konfiguracijo agenta (`.mcp.json`, hooke, skille, `.claude/settings.json`) ali dodala novo mapo za agenta, posodobi tudi tabelo *Datoteke za agenta* v razdelku *Agentno programiranje* korenskega `README.md`.
 - Na koncu pripravi osnutek opisa PR po `templates/pr-description.md`.
 
 ## Ko te uporabnik popravi
