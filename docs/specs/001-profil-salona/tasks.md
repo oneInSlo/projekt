@@ -59,6 +59,6 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
   - Datoteke: `docs/07-pregled-projekta.md` (vrstica v *Posodobitve po prevzemu*; razdelki 1–3 ostanejo nespremenjeni), `docs/specs/001-profil-salona/tasks.md` (odkljukane naloge)
   - Commit: `docs: posodobljen pregled projekta za US-03`
 
-- [ ] **T9 – Končno preverjanje in osnutek PR**
+- [x] **T9 – Končno preverjanje in osnutek PR**
   - `npm run lint` in `npm test` v `backend/`; `npm run lint`, `npm test` in `npm run build` v `frontend/` (AGENTS.md)
   - Osnutek opisa PR po `templates/pr-description.md`, z razdelkom *Posegi* (zmanjšan obseg brez novih tabel, glava spec kot tabela, test routerja za zaščitene poti).
