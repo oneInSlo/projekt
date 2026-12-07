@@ -1,23 +1,23 @@
 # AGENTS.md – NailBabe 💅🏽
 
-Navodila za kodirnega agenta. NailBabe je spletna platforma za iskanje lepotnih salonov in rezervacijo terminov pri nail artistih. Monorepo: `backend/` (Node.js + Express 5, JavaScript, PostgreSQL) in `frontend/` (React 19 + TypeScript + Vite + Tailwind 4 + shadcn/ui).
+Navodila za kodirnega agenta. NailBabe je spletna platforma za iskanje lepotnih salonov in rezervacijo terminov pri nail artistih. Monorepo: `backend/` (Node.js + Express 5, JavaScript, PostgreSQL), `frontend/` (React 19 + TypeScript + Vite + Tailwind 4 + shadcn/ui) in `mcp-server/` (MCP strežnik za agenta, TypeScript).
 
 ## Ukazi
 
-Vse ukaze poganjaj iz ustrezne mape (`backend/` ali `frontend/`).
+Vse ukaze poganjaj iz ustrezne mape (`backend/`, `frontend/` ali `mcp-server/`).
 
-| Namen | Backend (`cd backend`) | Frontend (`cd frontend`) |
-|---|---|---|
-| Namestitev | `npm ci` | `npm ci` |
-| Zagon (razvoj) | `npm run dev` (port 3000, `node --watch` – ob spremembi kode se sam ponovno zažene) | `npm run dev` (port 5173) |
-| Lint | `npm run lint` (ESLint) | `npm run lint` (oxlint) |
-| Testi | `npm test` (Vitest) | `npm test` (Vitest) |
-| Pokritost | `npm run test:coverage` | `npm run test:coverage` |
-| Build | – (CI preveri sintakso z `node --check`) | `npm run build` (`tsc -b && vite build`) |
+| Namen | Backend (`cd backend`) | Frontend (`cd frontend`) | MCP strežnik (`cd mcp-server`) |
+|---|---|---|---|
+| Namestitev | `npm ci` | `npm ci` | `npm ci` |
+| Zagon (razvoj) | `npm run dev` (port 3000, `node --watch` – ob spremembi kode se sam ponovno zažene) | `npm run dev` (port 5173) | zažene ga Claude Code iz `.mcp.json` (`node mcp-server/dist/index.js`); ročno `npm start` (stdio) |
+| Lint | `npm run lint` (ESLint) | `npm run lint` (oxlint) | `npm run lint` (oxlint) |
+| Testi | `npm test` (Vitest) | `npm test` (Vitest) | `npm test` (Vitest) |
+| Pokritost | `npm run test:coverage` | `npm run test:coverage` | `npm run test:coverage` |
+| Build | – (CI preveri sintakso z `node --check`) | `npm run build` (`tsc -b && vite build`) | `npm run build` (`tsc`: tipi s testi, nato prevod v `dist/`) |
 
 Lokalna baza: `docker compose up -d` v korenu (PostgreSQL 16 na `localhost:5432`, baza `nailbabe`), nato `node scripts/migrate.js` v `backend/`. Zdravje API-ja: `GET http://localhost:3000/health`.
 
-Teste in lint lahko poganjaš brez baze – testi bazo mockajo (`tests/helpers.js`).
+Teste in lint lahko poganjaš brez baze – testi bazo mockajo (`tests/helpers.js`), testi `mcp-server/` pa `fetch`.
 
 ## Struktura projekta
 
@@ -36,7 +36,7 @@ frontend/src/
   components/              # lastne komponente (kebab-case.tsx); components/ui = generirane shadcn komponente
   context/AuthContext.tsx  # accessToken, user, login/logout
   lib/api.ts               # apiFetch() in tipizirane funkcije za klice API-ja
-mcp-server/                # lasten MCP strežnik za dostop agenta do aplikacije (če obstaja)
+mcp-server/src/            # lasten MCP strežnik nailbabe (TypeScript, stdio), kliče REST API; testi *.test.ts zraven datotek
 docs/                      # dokumentacija projekta (glej spodaj)
 ```
 
@@ -83,9 +83,10 @@ Preden rečeš, da je naloga končana, **obvezno** poženi in popravi vse napake
 
 1. `npm run lint` in `npm test` v `backend/`, če si spreminjal backend.
 2. `npm run lint`, `npm test` in `npm run build` v `frontend/`, če si spreminjal frontend.
-3. V povzetku navedi, katere ukaze si pognal in ali so uspeli. Če test pade, tega ne skrivaj.
+3. `npm run lint`, `npm test` in `npm run build` v `mcp-server/`, če si spreminjal MCP strežnik.
+4. V povzetku navedi, katere ukaze si pognal in ali so uspeli. Če test pade, tega ne skrivaj.
 
-Isti koraki tečejo v CI (`.github/workflows/ci-cd.yml`: lint → build → test → deploy), ki mora ostati zelen.
+Isti koraki tečejo v CI (`.github/workflows/ci-cd.yml`: lint → build → test → deploy; MCP strežnik v ločenem jobu `mcp-server`), ki mora ostati zelen.
 
 ## Omejitve
 
@@ -108,7 +109,7 @@ Pravila veljajo na dveh ravneh in so uveljavljena v `.claude/settings.json`.
 
 ### Hook – samodejni lint
 
-Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`) ali `frontend/src/` (`.ts`, `.tsx`; brez `components/ui/`) se zažene `eslint --fix` oziroma `oxlint --fix` za to datoteko (`.claude/hooks/lint-changed-file.mjs`). Če hook javi napako, jo popravi takoj.
+Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`), `frontend/src/` (`.ts`, `.tsx`; brez `components/ui/`) ali `mcp-server/src/` (`.ts`) se zažene `eslint --fix` oziroma `oxlint --fix --deny-warnings` za to datoteko (`.claude/hooks/lint-changed-file.mjs`); pri oxlintu so tudi opozorila napaka. Če hook javi napako, jo popravi takoj.
 
 ## Skills (`.claude/skills/`)
 
@@ -119,4 +120,7 @@ Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`) ali `frontend/src/` (`.ts
 
 ## MCP (`.mcp.json`)
 
+Okoljske spremenljivke v `.mcp.json` vedno zapiši s privzeto vrednostjo `${VAR:-…}` (za poverilnice prazno: `${VAR:-}`): če spremenljivka brez privzete vrednosti ni nastavljena, Claude Code ne naloži celotnega `.mcp.json` in ne deluje noben strežnik.
+
+- `nailbabe` – lasten MCP strežnik iz `mcp-server/` (podrobnosti v `mcp-server/README.md`). Orodja `search_salons`, `get_salon`, `list_my_services` (branje, dovoljena brez vprašanja) in `create_service` (pisanje, vedno s potrditvijo uporabnika), vir `nailbabe://data-model`. Deluje v imenu ločenega agentovega računa (vodja salona s salonom); poverilnici `NAILBABE_AGENT_EMAIL` in `NAILBABE_AGENT_PASSWORD` sta samo v uporabnikovih okoljskih spremenljivkah – ne beri ju, ne izpisuj in ne zapisuj v datoteke. Potreben je tekoč backend (`:3000`) in `npm run build` v `mcp-server/` po vsaki spremembi strežnika (nato ponovna povezava v `/mcp`). Ob novi migraciji, ki spremeni tabele `salon`, `nail_artist`, `service`, `category` ali `regions`, posodobi `mcp-server/src/data-model.ts`.
 - `playwright` – brskalnik za preverjanje delovanja UI. Uporablja Microsoft Edge (`--browser msedge`), ker Chrome ni nujno nameščen; brskalnika ne nameščaj sam. Pred uporabo morata teči backend (`:3000`) in frontend (`:5173`) – zaženi ju uporabnik; če ne tečeta, ga prosi za zagon. Brskalnik sme dostopati samo do `localhost:5173` in `localhost:3000`, profil je začasen (`--isolated`). Za prijavo uporabi testni račun, ki ti ga da uporabnik – gesel ne zapisuj v datoteke.

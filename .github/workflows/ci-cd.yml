@@ -133,9 +133,45 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+  mcp-server:
+    name: mcp-server
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp-server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mcp-server/package-lock.json
+
+      - name: Install MCP server dependencies
+        run: npm ci
+
+      - name: Lint MCP server (oxlint)
+        run: npm run lint
+
+      - name: Build MCP server (tsc)
+        run: npm run build
+
+      - name: Test MCP server
+        run: npm run test:coverage
+
+      - name: Upload MCP server coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-server-coverage
+          path: mcp-server/coverage
+          retention-days: 7
+          if-no-files-found: warn
+
   deploy:
     name: deploy
-    needs: [lint, build, test]
+    needs: [lint, build, test, mcp-server]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:

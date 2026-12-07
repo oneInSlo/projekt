@@ -32,10 +32,18 @@ const targets = [
     name: "oxlint",
     cwd: "frontend",
     bin: "node_modules/oxlint/bin/oxlint",
+    args: ["--deny-warnings"],
     match: (p) =>
       p.startsWith("frontend/src/") &&
       /\.(ts|tsx|js|jsx)$/.test(p) &&
       !p.startsWith("frontend/src/components/ui/"),
+  },
+  {
+    name: "oxlint",
+    cwd: "mcp-server",
+    bin: "node_modules/oxlint/bin/oxlint",
+    args: ["--deny-warnings"],
+    match: (p) => p.startsWith("mcp-server/src/") && p.endsWith(".ts"),
   },
 ];
 
@@ -49,7 +57,7 @@ if (!existsSync(bin)) {
   process.exit(0);
 }
 
-const result = spawnSync(process.execPath, [bin, "--fix", path.relative(cwd, absolute)], {
+const result = spawnSync(process.execPath, [bin, "--fix", ...(target.args ?? []), path.relative(cwd, absolute)], {
   cwd,
   encoding: "utf8",
 });

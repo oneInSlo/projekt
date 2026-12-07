@@ -9,7 +9,10 @@
       "Bash(git status)",
       "Bash(git diff *)",
       "Bash(git log *)",
-      "mcp__playwright"
+      "mcp__playwright",
+      "mcp__nailbabe__search_salons",
+      "mcp__nailbabe__get_salon",
+      "mcp__nailbabe__list_my_services"
     ],
     "deny": [
       "Read(**/.env)",
@@ -56,6 +59,7 @@
       "Edit(**/package.json)",
       "Edit(**/package-lock.json)",
       "Edit(**/src/components/ui/**)",
+      "mcp__nailbabe__create_service",
       "Bash(npm install *)",
       "Bash(npm i *)",
       "Bash(git commit*)",
