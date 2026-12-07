@@ -38,7 +38,7 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
   - Preverjanje: `npm run lint` in `npm test` v `frontend/`
   - Commit: `feat: pomožne funkcije za prikaz profila salona`
 
-- [ ] **T6 – Stran profila salona** (SK-1–SK-9)
+- [x] **T6 – Stran profila salona** (SK-1–SK-9)
   - Datoteke: `frontend/src/components/profile-section.tsx` (nova), `frontend/src/pages/(auth)/salon-profile.tsx` (nova), `frontend/src/main.tsx`
   - Komponenta `ProfileSection` (naslov, vsebina, `emptyText`); stran z nalaganjem, napako (404/400 → *»Salon ne obstaja«*, sicer besedilo SK-9, povezava *»Nazaj na iskanje«*), naslovno sliko ali *»Salon nima slike«*, razdelki *O salonu*, *Kontakt*, *Delovni čas*, *Nail artisti*, *Storitve in cenik*, *Galerija del* z besedili praznih stanj iz SK-4 in SK-5.
   - Pot `/salon/:id` znotraj `<ProtectedRoute />`.
