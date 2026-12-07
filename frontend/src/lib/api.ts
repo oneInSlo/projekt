@@ -1,5 +1,15 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000/api/v1"
 
+export class ApiError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.name = "ApiError"
+    this.status = status
+  }
+}
+
 export async function apiFetch<T>(
   path: string,
   init: RequestInit & { accessToken?: string | null } = {}
@@ -21,7 +31,7 @@ export async function apiFetch<T>(
     if (res.status === 403 && /token has expired/i.test(message) && typeof window !== "undefined") {
       window.dispatchEvent(new Event("nailbabe:session-expired"))
     }
-    throw new Error(message)
+    throw new ApiError(message, res.status)
   }
   return data as T
 }
@@ -59,6 +69,32 @@ export interface SalonSummary {
   region_id: number
 }
 
+export interface SalonArtist {
+  id: string
+  display_name: string | null
+  specialty: string | null
+  bio: string | null
+  experience_years: number | null
+}
+
+export interface SalonProfile {
+  id: string
+  name: string
+  description: string | null
+  category_id: number | null
+  category_name: string | null
+  region_id: number | null
+  region_name: string | null
+  address: string | null
+  city: string | null
+  postal_code: string | null
+  phone: string | null
+  email: string | null
+  instagram: string | null
+  image_url: string | null
+  artists: SalonArtist[]
+}
+
 export interface CreateSalonPayload {
   name: string
   description: string
@@ -75,6 +111,12 @@ export interface CreateSalonPayload {
 
 export function getMySalon(accessToken: string) {
   return apiFetch<{ salon: SalonSummary | null }>("/salons/my-salon", {
+    accessToken,
+  })
+}
+
+export function getSalonProfile(id: string, accessToken: string) {
+  return apiFetch<{ salon: SalonProfile }>(`/salons/${encodeURIComponent(id)}`, {
     accessToken,
   })
 }

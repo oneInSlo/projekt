@@ -18,7 +18,7 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
   - Preverjanje: `npm run lint` in `npm test` v `backend/`
   - Commit: `feat: pot GET /api/v1/salons/:id`
 
-- [ ] **T3 – `ApiError` in `getSalonProfile` v API klientu** (SK-1, SK-6, SK-8, SK-9)
+- [x] **T3 – `ApiError` in `getSalonProfile` v API klientu** (SK-1, SK-6, SK-8, SK-9)
   - Datoteke: `frontend/src/lib/api.ts`, `frontend/src/lib/api.test.ts`
   - Razred `ApiError` (`status`), `apiFetch` vrže `ApiError`; tipa `SalonArtist`, `SalonProfile`; funkcija `getSalonProfile(id, accessToken)`.
   - Testi: `ApiError` s `status` in `message` (404, 500); `getSalonProfile` kliče `/salons/:id` z `Authorization` in kodiranim `id`; obstoječi testi ostanejo zeleni.
