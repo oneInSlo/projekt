@@ -25,7 +25,7 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
   - Preverjanje: `npm run lint` in `npm test` v `frontend/`
   - Commit: `feat: API klient za profil salona`
 
-- [ ] **T4 – `resolveImageUrl` v `lib/images.ts`** (SK-2, SK-5)
+- [x] **T4 – `resolveImageUrl` v `lib/images.ts`** (SK-2, SK-5)
   - Datoteke: `frontend/src/lib/images.ts` (nova), `frontend/src/lib/images.test.ts` (nova), `frontend/src/pages/(auth)/dashboard.tsx` (samo uvoz, odstranitev lokalne funkcije in konstante)
   - Testi: `null`/prazen niz → `null`; absolutni `http(s)` URL; `data:` URL; relativna pot z in brez začetne `/`.
   - Preverjanje: `npm run lint`, `npm test` in `npm run build` v `frontend/`
