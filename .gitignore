@@ -46,4 +46,5 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.example.json
 
-
+# Osnutki opisov PR (prilepijo se v PR na GitHubu)
+docs/specs/*/pr-description.md
