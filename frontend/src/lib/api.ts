@@ -77,6 +77,22 @@ export interface SalonArtist {
   experience_years: number | null
 }
 
+export interface SalonService {
+  id: string
+  name: string
+  duration_minutes: number
+  price: string
+  category_id: number
+  category_name: string
+}
+
+export interface CreateServicePayload {
+  name: string
+  duration_minutes: number
+  price: number
+  category_id: number
+}
+
 export interface SalonProfile {
   id: string
   name: string
@@ -93,6 +109,7 @@ export interface SalonProfile {
   instagram: string | null
   image_url: string | null
   artists: SalonArtist[]
+  services: SalonService[]
 }
 
 export interface CreateSalonPayload {
@@ -117,6 +134,20 @@ export function getMySalon(accessToken: string) {
 
 export function getSalonProfile(id: string, accessToken: string) {
   return apiFetch<{ salon: SalonProfile }>(`/salons/${encodeURIComponent(id)}`, {
+    accessToken,
+  })
+}
+
+export function getMySalonServices(accessToken: string) {
+  return apiFetch<{ services: SalonService[] }>("/salons/my-salon/services", {
+    accessToken,
+  })
+}
+
+export function createService(payload: CreateServicePayload, accessToken: string) {
+  return apiFetch<{ message: string; service: SalonService }>("/salons/my-salon/services", {
+    method: "POST",
+    body: JSON.stringify(payload),
     accessToken,
   })
 }

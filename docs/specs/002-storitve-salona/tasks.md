@@ -29,7 +29,7 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: `npm run lint` in `npm test` v `backend/`
   - Commit: `feat: storitve v profilu salona`
 
-- [ ] **T5 – API klient za storitve** (SK-1, SK-7)
+- [x] **T5 – API klient za storitve** (SK-1, SK-7)
   - Datoteke: `frontend/src/lib/api.ts`, `frontend/src/lib/api.test.ts`
   - Tipa `SalonService`, `CreateServicePayload`; `SalonProfile.services`; funkciji `getMySalonServices`, `createService`.
   - Testi: pot `/salons/my-salon/services`, metoda (GET/POST), JSON telo, glava `Authorization`; `ApiError` s statusom 400 ob zavrnitvi.
