@@ -1,3 +1,6 @@
+<!-- Pravilo: povezave na datoteke v repozitoriju zapiši kot polne GitHub URL-je do veje
+     (https://github.com/oneInSlo/projekt/blob/<veja>/<pot>), ker se relativne povezave v opisu PR ne razrešijo. -->
+
 ## Povzetek
 
 <Kaj PR doda, povezava na `docs/specs/NNN-…/spec.md`.>

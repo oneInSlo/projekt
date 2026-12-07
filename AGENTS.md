@@ -9,7 +9,7 @@ Vse ukaze poganjaj iz ustrezne mape (`backend/` ali `frontend/`).
 | Namen | Backend (`cd backend`) | Frontend (`cd frontend`) |
 |---|---|---|
 | Namestitev | `npm ci` | `npm ci` |
-| Zagon | `node index.js` (port 3000) | `npm run dev` (port 5173) |
+| Zagon (razvoj) | `npm run dev` (port 3000, `node --watch` – ob spremembi kode se sam ponovno zažene) | `npm run dev` (port 5173) |
 | Lint | `npm run lint` (ESLint) | `npm run lint` (oxlint) |
 | Testi | `npm test` (Vitest) | `npm test` (Vitest) |
 | Pokritost | `npm run test:coverage` | `npm run test:coverage` |

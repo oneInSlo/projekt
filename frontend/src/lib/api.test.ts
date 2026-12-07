@@ -1,5 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest"
-import { ApiError, apiFetch, createSalon, getSalonProfile, getSalonRegions } from "./api"
+import {
+  ApiError,
+  apiFetch,
+  createSalon,
+  createService,
+  getMySalonServices,
+  getSalonProfile,
+  getSalonRegions,
+} from "./api"
 
 let fetchMock: Mock<typeof fetch>
 
@@ -170,5 +178,57 @@ describe("salon API helpers", () => {
 
     const [url] = fetchMock.mock.calls[0]
     expect(String(url)).toMatch(/\/salons\/a%2F\.\.%2Fb$/)
+  })
+})
+
+describe("service API helpers", () => {
+  const service = {
+    id: "sv1",
+    name: "Gel lak",
+    duration_minutes: 60,
+    price: "35.00",
+    category_id: 2,
+    category_name: "Gel in akrilni nohti",
+  }
+
+  it("getMySalonServices requests the services of the manager salon with the bearer token", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ services: [service] }))
+
+    const data = await getMySalonServices("token")
+
+    expect(data.services).toEqual([service])
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(String(url)).toMatch(/\/salons\/my-salon\/services$/)
+    expect(init?.method ?? "GET").toBe("GET")
+    expect(init?.headers).toMatchObject({ Authorization: "Bearer token" })
+  })
+
+  it("createService posts the service as JSON with the bearer token", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ message: "Service created successfully", service }, 201))
+    const payload = { name: "Gel lak", duration_minutes: 60, price: 35, category_id: 2 }
+
+    const data = await createService(payload, "token")
+
+    expect(data.service).toEqual(service)
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(String(url)).toMatch(/\/salons\/my-salon\/services$/)
+    expect(init?.method).toBe("POST")
+    expect(JSON.parse(String(init?.body))).toEqual(payload)
+    expect(init?.headers).toMatchObject({
+      "Content-Type": "application/json",
+      Authorization: "Bearer token",
+    })
+  })
+
+  it("createService throws an ApiError with status 400 when the server rejects the service", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ message: "name is required" }, 400))
+
+    const error = await createService(
+      { name: "", duration_minutes: 60, price: 35, category_id: 2 },
+      "token"
+    ).catch((e: unknown) => e)
+
+    expect(error).toBeInstanceOf(ApiError)
+    expect(error).toMatchObject({ status: 400, message: "name is required" })
   })
 })
