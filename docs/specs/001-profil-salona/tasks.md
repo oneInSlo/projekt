@@ -11,7 +11,7 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
   - Preverjanje: `npm run lint` in `npm test` v `backend/`
   - Commit: `feat: končna točka za profil salona`
 
-- [ ] **T2 – Pot `GET /:id` in test routerja** (SK-1, SK-6, SK-8)
+- [x] **T2 – Pot `GET /:id` in test routerja** (SK-1, SK-6, SK-8)
   - Datoteke: `backend/src/routes/salon.routes.js`, `backend/tests/salon.routes.test.js` (nova)
   - `router.get("/:id", authenticateToken, getSalonProfile)` registrirana za vsemi obstoječimi GET potmi.
   - Testi: prvi handler GET `/:id` je `authenticateToken`; GET `/:id` je za `/my-salon`, `/all`, `/find-salon`, `/categories`, `/regions`, `/get-categories`.
