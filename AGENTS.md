@@ -53,6 +53,7 @@ docs/                      # dokumentacija projekta (glej spodaj)
 
 **Splošno**
 - Imena v kodi (spremenljivke, funkcije, datoteke) so v angleščini; dokumentacija in nova besedila v uporabniškem vmesniku v slovenščini.
+- Brez razlagalnih komentarjev v kodi: razlogi za odločitve (npr. vrstni red poti) gredo v `plan.md` ali opis PR, varovalo pa je test.
 - Commit sporočila: `feat: …`, `fix: …`, `docs: …`, `test: …`, `ci: …`, `chore: …` + kratek opis v slovenščini.
 - Veje: `feature/<opis>`, `fix/<opis>`, `docs/<opis>`, `chore/<opis>`; v `main` pridejo spremembe samo prek PR.
 
