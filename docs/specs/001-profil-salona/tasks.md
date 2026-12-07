@@ -4,7 +4,7 @@ Načrt: [plan.md](plan.md)
 
 Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
 
-- [ ] **T1 – Kontroler `getSalonProfile` s testi** (SK-2, SK-3, SK-5, SK-6, SK-7, SK-9)
+- [x] **T1 – Kontroler `getSalonProfile` s testi** (SK-2, SK-3, SK-5, SK-6, SK-7, SK-9)
   - Datoteke: `backend/src/controllers/salon.controller.js`, `backend/tests/salon.controller.test.js`
   - Validacija UUID (400), poizvedba aktivnega salona (`LEFT JOIN` kategorija in regija, 404), poizvedba aktivnih artistov brez `"user"`, 500 s `console.error('getSalonProfile error:', error)`.
   - Testi: 200 s parametri `[id]` in `is_active = true` v obeh poizvedbah; prazen `artists`; brez zasebnih stolpcev in `manager_id`; 400 brez klica baze; 404 brez poizvedbe artistov; 500.
