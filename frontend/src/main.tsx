@@ -9,6 +9,7 @@ import Dashboard from "./pages/(auth)/dashboard"
 import CreateSalon from "./pages/(auth)/create-salon"
 import InviteArtist from "./pages/(auth)/invite"
 import { AcceptInvitation } from "./pages/(auth)/acceptinvitation"
+import SalonProfile from "./pages/(auth)/salon-profile"
 
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
@@ -23,6 +24,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/dashboard/create-salon" element={<CreateSalon />} />
           <Route path="/dashboard/invite" element={<InviteArtist />} />
           <Route path="/accept-invitation" element={<AcceptInvitation />} />
+          <Route path="/salon/:id" element={<SalonProfile />} />
         </Route>
       </Routes>
     </AuthProvider>

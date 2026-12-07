@@ -9,8 +9,7 @@ import {
 import { useAuth } from "../../context/AuthContext"
 import { Button } from "../../components/ui/button"
 import { apiFetch, getMySalon, type SalonCategory, type SalonRegion, type SalonSummary } from "../../lib/api"
-
-const API_BASE = import.meta.env.VITE_IMAGE_UPLOAD_URL || "http://localhost:3000"
+import { resolveImageUrl } from "../../lib/images"
 
 let allSalonsCache: SalonSummary[] | null = null
 let allSalonsPromise: Promise<SalonSummary[]> | null = null
@@ -32,13 +31,6 @@ async function fetchAllSalons(accessToken: string): Promise<SalonSummary[]> {
     })
 
   return allSalonsPromise
-}
-
-function resolveImageUrl(url?: string | null) {
-  if (!url) return null
-  if (/^https?:\/\//i.test(url)) return url
-  if (url.startsWith("data:")) return url
-  return `${API_BASE}${url.startsWith("/") ? "" : "/"}${url}`
 }
 
 export default function Dashboard() {

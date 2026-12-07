@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest"
-import { apiFetch, createSalon, getSalonRegions } from "./api"
+import { ApiError, apiFetch, createSalon, getSalonProfile, getSalonRegions } from "./api"
 
 let fetchMock: Mock<typeof fetch>
 
@@ -87,6 +87,24 @@ describe("apiFetch", () => {
 
     expect(listener).not.toHaveBeenCalled()
   })
+
+  it("throws an ApiError with the response status and message", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ message: "Salon not found" }, 404))
+
+    const error = await apiFetch("/salons/x").catch((e: unknown) => e)
+
+    expect(error).toBeInstanceOf(ApiError)
+    expect(error).toBeInstanceOf(Error)
+    expect(error).toMatchObject({ status: 404, message: "Salon not found" })
+  })
+
+  it("keeps the status on an ApiError for server errors", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ message: "Internal server error" }, 500))
+
+    const error = await apiFetch("/salons/x").catch((e: unknown) => e)
+
+    expect(error).toMatchObject({ status: 500, message: "Internal server error" })
+  })
 })
 
 describe("salon API helpers", () => {
@@ -130,5 +148,27 @@ describe("salon API helpers", () => {
     const [url, init] = fetchMock.mock.calls[0]
     expect(String(url)).toMatch(/\/salons\/regions$/)
     expect(init?.headers).not.toHaveProperty("Authorization")
+  })
+
+  it("getSalonProfile requests the salon by id with the bearer token", async () => {
+    const salon = { id: "s1", name: "Studio Luna", artists: [] }
+    fetchMock.mockResolvedValue(jsonResponse({ salon }))
+
+    const data = await getSalonProfile("s1", "token")
+
+    expect(data.salon).toEqual(salon)
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(String(url)).toMatch(/\/salons\/s1$/)
+    expect(init?.method ?? "GET").toBe("GET")
+    expect(init?.headers).toMatchObject({ Authorization: "Bearer token" })
+  })
+
+  it("getSalonProfile encodes the salon id in the path", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ salon: {} }))
+
+    await getSalonProfile("a/../b", "token")
+
+    const [url] = fetchMock.mock.calls[0]
+    expect(String(url)).toMatch(/\/salons\/a%2F\.\.%2Fb$/)
   })
 })

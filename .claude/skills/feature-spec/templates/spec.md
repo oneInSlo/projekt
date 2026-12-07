@@ -1,8 +1,10 @@
 # NNN – <Naziv funkcionalnosti>
 
-**Uporabniška zgodba:** US-xx – <naziv> ([docs/05-uporabniske-zgodbe.md](../../05-uporabniske-zgodbe.md))
-**Vloge:** <stranka / vodja salona / nail artist / administrator>
-**Stanje:** osnutek | potrjeno
+| | |
+|---|---|
+| **Uporabniška zgodba** | US-xx – <naziv> ([docs/05-uporabniske-zgodbe.md](../../05-uporabniske-zgodbe.md)) |
+| **Vloge** | <stranka / vodja salona / nail artist / administrator> |
+| **Stanje** | osnutek \| potrjeno |
 
 ## Opis
 

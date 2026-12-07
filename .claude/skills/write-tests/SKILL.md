@@ -61,6 +61,35 @@ Konvencije:
 4. vir ne obstaja → 404,
 5. napaka baze → 500.
 
+**Zaščitene poti – test routerja (`backend/tests/<vir>.routes.test.js`).** Test kontrolerja z lažnim `req.user` ne dokaže, da je pot zaščitena, test `auth.middleware.test.js` pa ne, da pot middleware sploh uporablja. Zato za **vsako novo zaščiteno pot** dodaj test, ki v `router.stack` poišče pot (metoda + `path`) in preveri, da je njen **prvi** handler `authenticateToken`. Pri poti s parametrom (npr. `GET /:id`) v istem testu preveri še, da je registrirana **za** vsemi statičnimi potmi z isto metodo, ki bi jih sicer prestregla.
+
+```js
+import { describe, it, expect } from 'vitest';
+import router from '../src/routes/salon.routes.js';
+import authenticateToken from '../src/middleware/auth.middleware.js';
+
+const findRoute = (method, path) =>
+  router.stack.findIndex((layer) => layer.route?.path === path && layer.route.methods[method]);
+
+describe('salon routes', () => {
+  it('protects GET /:id with authenticateToken', () => {
+    const layer = router.stack[findRoute('get', '/:id')];
+
+    expect(layer).toBeDefined();
+    expect(layer.route.stack[0].handle).toBe(authenticateToken);
+  });
+
+  it('registers GET /:id after the static GET routes', () => {
+    const paramIndex = findRoute('get', '/:id');
+
+    for (const path of ['/my-salon', '/all', '/find-salon']) {
+      expect(findRoute('get', path)).toBeGreaterThan(-1);
+      expect(findRoute('get', path)).toBeLessThan(paramIndex);
+    }
+  });
+});
+```
+
 ## Frontend (`frontend/src/**/<ime>.test.ts`)
 
 Test leži ob datoteki. `fetch` je mockan z `vi.stubGlobal` (glej `src/lib/api.test.ts`):

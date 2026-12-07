@@ -53,6 +53,7 @@ docs/                      # dokumentacija projekta (glej spodaj)
 
 **Splošno**
 - Imena v kodi (spremenljivke, funkcije, datoteke) so v angleščini; dokumentacija in nova besedila v uporabniškem vmesniku v slovenščini.
+- Brez razlagalnih komentarjev v kodi: razlogi za odločitve (npr. vrstni red poti) gredo v `plan.md` ali opis PR, varovalo pa je test.
 - Commit sporočila: `feat: …`, `fix: …`, `docs: …`, `test: …`, `ci: …`, `chore: …` + kratek opis v slovenščini.
 - Veje: `feature/<opis>`, `fix/<opis>`, `docs/<opis>`, `chore/<opis>`; v `main` pridejo spremembe samo prek PR.
 
@@ -69,6 +70,7 @@ docs/                      # dokumentacija projekta (glej spodaj)
 - Datoteke komponent v kebab-case (`salon-card.tsx`), komponente v PascalCase, hooki `use-*.ts`.
 - Klici API-ja samo prek funkcij v `src/lib/api.ts` (z `apiFetch`) in tipov, ki so tam definirani.
 - UI gradniki iz `src/components/ui` (shadcn); stili s Tailwind razredi.
+- Povezava z videzom gumba je `<Link className={cn(buttonVariants({ … }))}>`, ne `<Button render={<Link />}>`: Base UI pri slednjem v konzoli javi napako `nativeButton`, `nativeButton={false}` pa povezavi da vlogo gumba. `cn` je obvezen, ker razrešuje konflikte razredov (npr. obroba pri `outline`). Obstoječi primer v `dashboard.tsx` (*»Ogled profila«*) je napačen – ne kopiraj ga.
 - Nove strani dodaj v `src/main.tsx`; strani za prijavljene znotraj `<ProtectedRoute />`.
 
 **Testi**
@@ -92,12 +94,11 @@ Pravila veljajo na dveh ravneh in so uveljavljena v `.claude/settings.json`.
 ### Prepovedano – tudi s potrditvijo ne (`deny`)
 
 - Branje in urejanje skrivnosti: `.env`, `.env.local`, `.env.development`, `.env.production`, `*.pem`, `*.key`, `id_rsa*`. Imena spremenljivk najdeš v `backend/.env.example` in `frontend/.env.example`. Če je potrebna nova spremenljivka, jo dodaj v `.env.example` in povej uporabniku, katero vrednost naj vpiše v `.env`.
-- Urejanje obstoječih migracij v `backend/db/migrations/` (že so izvedene na produkcijski bazi). Spremembo sheme vedno naredi z novo migracijo.
 - Nevarni ukazi: `rm -rf`, `git push --force` / `-f`, `git reset --hard`, `git clean -f`, `DROP` prek `psql`.
 
 ### Samo z izrecno potrditvijo uporabnika (`ask`)
 
-- Nova migracija `backend/db/migrations/NNN_opis.sql`.
+- Vse v `backend/db/migrations/`. Dovoljena je samo **nova** migracija `NNN_opis.sql`; obstoječih migracij ne urejaj nikoli, ker so že izvedene na produkcijski bazi – spremembo sheme vedno naredi z novo migracijo. (Claude Code pri pravilih ne loči novih in obstoječih datotek, zato pri potrditvi uporabnik preveri, da gre za novo datoteko.)
 - `.github/workflows/` – CI/CD cevovod in deploy.
 - Konfiguracija okolja: `.env.example`, `docker-compose.yml`, `backend/Dockerfile`.
 - Konfiguracija agenta: `.claude/settings.json`, `.mcp.json`.
@@ -118,4 +119,4 @@ Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`) ali `frontend/src/` (`.ts
 
 ## MCP (`.mcp.json`)
 
-- `playwright` – brskalnik za preverjanje delovanja UI. Pred uporabo morata teči backend (`:3000`) in frontend (`:5173`) – zaženi ju uporabnik; če ne tečeta, ga prosi za zagon. Brskalnik sme dostopati samo do `localhost:5173` in `localhost:3000`, profil je začasen (`--isolated`). Za prijavo uporabi testni račun, ki ti ga da uporabnik – gesel ne zapisuj v datoteke.
+- `playwright` – brskalnik za preverjanje delovanja UI. Uporablja Microsoft Edge (`--browser msedge`), ker Chrome ni nujno nameščen; brskalnika ne nameščaj sam. Pred uporabo morata teči backend (`:3000`) in frontend (`:5173`) – zaženi ju uporabnik; če ne tečeta, ga prosi za zagon. Brskalnik sme dostopati samo do `localhost:5173` in `localhost:3000`, profil je začasen (`--isolated`). Za prijavo uporabi testni račun, ki ti ga da uporabnik – gesel ne zapisuj v datoteke.

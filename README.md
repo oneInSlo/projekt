@@ -120,7 +120,7 @@ Primer naloge za agenta: *»Razvij US-03 po skillu feature-spec.«*
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Glavna navodila: ukazi za namestitev, zagon, lint in teste, struktura projekta, konvencije, pravilo »lint in testi pred oddajo«, omejitve. |
 | [`CLAUDE.md`](CLAUDE.md) | Vstopna točka za Claude Code; vključi `AGENTS.md` (`@AGENTS.md`). |
-| [`.claude/settings.json`](.claude/settings.json) | Varnostne omejitve (`deny`: `.env`, zasebni ključi, urejanje obstoječih migracij, `rm -rf`, `git push --force` …; `ask`: workflowi, nova migracija, odvisnosti, commit/push) in hook. |
+| [`.claude/settings.json`](.claude/settings.json) | Varnostne omejitve (`deny`: `.env`, zasebni ključi, `rm -rf`, `git push --force` …; `ask`: migracije, workflowi, odvisnosti, commit/push) in hook. |
 | [`.claude/hooks/lint-changed-file.mjs`](.claude/hooks/lint-changed-file.mjs) | Hook, ki po vsakem urejanju datoteke zažene ESLint (backend) ali oxlint (frontend) za spremenjeno datoteko. |
 | [`.claude/skills/`](.claude/skills) | Ponovljivi postopki: `feature-spec` (spec → plan → tasks → implementacija), `add-api-endpoint`, `write-tests`, `write-adr`. |
 | [`.mcp.json`](.mcp.json) | MCP strežniki: `playwright` (brskalnik za preverjanje UI, omejen na `localhost:5173` in `localhost:3000`). |
@@ -128,6 +128,8 @@ Primer naloge za agenta: *»Razvij US-03 po skillu feature-spec.«*
 | [`docs/`](docs) | Uporabniške zgodbe, podatkovni model, ADR-ji in pregled projekta (glej spodaj). |
 
 Konfiguracija `.mcp.json` je pripravljena za Windows (`cmd /c npx …`). Na macOS in Linuxu odstranite `"cmd", "/c"` in kot ukaz uporabite neposredno `npx`.
+
+Playwright MCP uporablja brskalnik **Microsoft Edge** (`--browser msedge`), ker je na Windows nameščen privzeto, Google Chrome (privzeti brskalnik Playwrighta) pa ni nujno nameščen. Če Edga nimate, nastavite drug nameščen brskalnik (npr. `chrome`) ali namestite Playwrightov Chromium (`npx playwright install chromium` in `--browser chromium`).
 
 ## CI/CD cevovod
 

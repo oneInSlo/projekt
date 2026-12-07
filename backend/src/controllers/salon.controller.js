@@ -203,6 +203,45 @@ export const getAllSalons = async function (req, res) {
     }
 }
 
+export const getSalonProfile = async function (req, res) {
+  const salonId = req.params.id;
+
+  if (!/^[0-9a-f-]{36}$/i.test(salonId)) {
+    return res.status(400).json({ message: 'Invalid salon ID' });
+  }
+
+  try {
+    const salon = await req.db.query(
+      `SELECT
+         s.id, s.name, s.description, s.category_id, c.name AS category_name,
+         s.region_id, r.name AS region_name, s.address, s.city, s.postal_code,
+         s.phone, s.email, s.instagram, s.image_url
+       FROM salon s
+       LEFT JOIN category c ON c.id = s.category_id
+       LEFT JOIN regions r ON r.id = s.region_id
+       WHERE s.id = $1 AND s.is_active = true`,
+      [salonId]
+    );
+
+    if (!salon.rows.length) {
+      return res.status(404).json({ message: 'Salon not found' });
+    }
+
+    const artists = await req.db.query(
+      `SELECT id, display_name, specialty, bio, experience_years
+       FROM nail_artist
+       WHERE salon_id = $1 AND is_active = true
+       ORDER BY display_name, id`,
+      [salonId]
+    );
+
+    return res.status(200).json({ salon: { ...salon.rows[0], artists: artists.rows } });
+  } catch (error) {
+    console.error('getSalonProfile error:', error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
 async function authorizeSalonMutation(req, res) {
   const salonId = req.params.id;
   if (!/^[0-9a-f-]{36}$/i.test(salonId)) {
