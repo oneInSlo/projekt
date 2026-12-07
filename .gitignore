@@ -32,6 +32,12 @@ pnpm-debug.log*
 uploads/
 storage/
 
+# Izhod Playwright MCP (posnetki zaslona, sledi)
+.playwright-mcp/
+
+# Osebne nastavitve Claude Code (skupne so v .claude/settings.json)
+.claude/settings.local.json
+
 # Urejevalniki in operacijski sistemi
 .DS_Store
 Thumbs.db

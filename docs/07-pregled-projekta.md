@@ -95,3 +95,10 @@ Stranka v aplikaciji nima možnosti rezervacije. Obstaja le nalaganje slike salo
 - **Kakovost kode:** backend nima testov (`npm test` vrne napako) niti linterja; frontend uporablja `oxlint`, testov nima.
 - **Konfiguracija za namestitev:** povezava v e-pošti s povabilom (`http://localhost:5173/accept-invitation`) in dovoljeni izvori CORS v `backend/index.js` so zapisani trdo za lokalno okolje, zato jih bo treba za namestitev nastaviti prek okoljskih spremenljivk.
 - **Shranjevanje slik:** slike salonov se shranjujejo na lokalni disk (`backend/uploads/`), čeprav [ADR 0005](adr/0005-fotografije-v-loceni-shrambi.md) predvideva ločeno shrambo.
+
+## 4. Posodobitve po prevzemu
+
+Razdelki 1–3 opisujejo stanje ob prevzemu projekta in se ne spreminjajo. Vsaka funkcionalnost, razvita po prevzemu, doda tukaj eno vrstico, tako da razdelki 1–4 skupaj opisujejo trenutno stanje.
+
+| Datum | Specifikacija | Zgodba | Novo stanje |
+|---|---|---|---|
