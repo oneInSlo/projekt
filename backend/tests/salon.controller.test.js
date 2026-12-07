@@ -91,10 +91,18 @@ describe('getSalonProfile', () => {
     bio: 'Predstavitev',
     experience_years: 3,
   };
+  const serviceRow = {
+    id: 's1',
+    name: 'Gel lak',
+    duration_minutes: 60,
+    price: '35.00',
+    category_id: 2,
+    category_name: 'Gel in akrilni nohti',
+  };
   const request = (db, id = salonId) => ({ params: { id }, user: { id: 'u1', role: 'customer' }, db });
 
-  it('returns the active salon with its active artists', async () => {
-    const db = mockDb({ rows: [salonRow] }, { rows: [artistRow] });
+  it('returns the active salon with its active artists and services', async () => {
+    const db = mockDb({ rows: [salonRow] }, { rows: [artistRow] }, { rows: [serviceRow] });
     const res = mockRes();
 
     await getSalonProfile(request(db), res);
@@ -108,20 +116,42 @@ describe('getSalonProfile', () => {
     expect(artistSql).toContain('salon_id = $1');
     expect(artistSql).toContain('is_active = true');
     expect(res.status).toHaveBeenCalledWith(200);
-    expect(res.json).toHaveBeenCalledWith({ salon: { ...salonRow, artists: [artistRow] } });
+    expect(res.json).toHaveBeenCalledWith({
+      salon: { ...salonRow, artists: [artistRow], services: [serviceRow] },
+    });
+  });
+
+  it('selects only the services of the requested salon', async () => {
+    const db = mockDb({ rows: [salonRow] }, { rows: [] }, { rows: [serviceRow] });
+
+    await getSalonProfile(request(db), mockRes());
+
+    const [serviceSql, serviceParams] = db.query.mock.calls[2];
+    expect(serviceSql).toContain('FROM service');
+    expect(serviceSql).toContain('sv.salon_id = $1');
+    expect(serviceParams).toEqual([salonId]);
+  });
+
+  it('returns an empty services list when the salon has no services', async () => {
+    const res = mockRes();
+
+    await getSalonProfile(request(mockDb({ rows: [salonRow] }, { rows: [artistRow] }, { rows: [] })), res);
+
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json.mock.calls[0][0].salon.services).toEqual([]);
   });
 
   it('returns an empty artists list when the salon has no active artists', async () => {
     const res = mockRes();
 
-    await getSalonProfile(request(mockDb({ rows: [salonRow] }, { rows: [] })), res);
+    await getSalonProfile(request(mockDb({ rows: [salonRow] }, { rows: [] }, { rows: [] })), res);
 
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json.mock.calls[0][0].salon.artists).toEqual([]);
   });
 
   it('does not select private user or manager columns', async () => {
-    const db = mockDb({ rows: [salonRow] }, { rows: [artistRow] });
+    const db = mockDb({ rows: [salonRow] }, { rows: [artistRow] }, { rows: [] });
 
     await getSalonProfile(request(db), mockRes());
 

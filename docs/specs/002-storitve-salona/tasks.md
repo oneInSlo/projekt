@@ -22,7 +22,7 @@ Načrt: [plan.md](plan.md)
   - Preverjanje: `npm run lint` in `npm test` v `backend/`
   - Commit: `feat: poti za storitve salona`
 
-- [ ] **T4 – Storitve v profilu salona** (SK-7, SK-8, SK-9)
+- [x] **T4 – Storitve v profilu salona** (SK-7, SK-8, SK-9)
   - Datoteke: `backend/src/controllers/salon.controller.js`, `backend/tests/salon.controller.test.js`
   - `getSalonProfile` izvede tretjo poizvedbo (`SERVICE_LIST_SQL`, parameter `[salonId]`) in vrne `services`.
   - Testi: odgovor vsebuje `services`; poizvedba ima `sv.salon_id = $1` in parameter `[salonId]`; prazen `services`; 404 brez poizvedbe storitev; obstoječi testi dobijo tretji mock `{ rows: [] }`.

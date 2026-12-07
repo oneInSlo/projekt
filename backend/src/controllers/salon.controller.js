@@ -1,5 +1,6 @@
 import { uploadSalonImage } from '../middleware/upload.js'
 import { withTransaction } from '../config/db.js'
+import { SERVICE_LIST_SQL } from './service.controller.js'
 
 export const getCategories = async function (req, res) {
   try {
@@ -235,7 +236,11 @@ export const getSalonProfile = async function (req, res) {
       [salonId]
     );
 
-    return res.status(200).json({ salon: { ...salon.rows[0], artists: artists.rows } });
+    const services = await req.db.query(SERVICE_LIST_SQL, [salonId]);
+
+    return res.status(200).json({
+      salon: { ...salon.rows[0], artists: artists.rows, services: services.rows },
+    });
   } catch (error) {
     console.error('getSalonProfile error:', error);
     return res.status(500).json({ message: 'Internal server error' });
