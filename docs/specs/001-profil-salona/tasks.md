@@ -31,7 +31,7 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
   - Preverjanje: `npm run lint`, `npm test` in `npm run build` v `frontend/`
   - Commit: `chore: resolveImageUrl premaknjen v lib/images.ts`
 
-- [ ] **T5 – Pomožne funkcije profila** (SK-2, SK-5, SK-6, SK-9)
+- [x] **T5 – Pomožne funkcije profila** (SK-2, SK-5, SK-6, SK-9)
   - Datoteke: `frontend/src/lib/salon-profile.ts` (nova), `frontend/src/lib/salon-profile.test.ts` (nova)
   - `formatSalonAddress(salon)`, `isNotFoundError(error)`.
   - Testi: poln naslov, delni naslov, brez podatkov → `null`; `ApiError` 400/404 → `true`, 500 in navaden `Error` → `false`.
