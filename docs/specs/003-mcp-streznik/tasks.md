@@ -46,9 +46,10 @@ Načrt: [plan.md](plan.md)
   - Datoteke: `mcp-server/README.md`, `README.md` (razdelek *Agentno programiranje*, tabela *Datoteke za agenta*: `.mcp.json` z `nailbabe`, vrstica `mcp-server/`), `AGENTS.md`, `docs/adr/0010-mcp-streznik-prek-rest-api.md`, `docs/07-pregled-projekta.md`
   - Commit: `docs: MCP strežnik v README, AGENTS.md in ADR 0010`
 
-- [ ] **T9 – Končno preverjanje** (avtomatski del opravljen, ročni del v Claude Code čaka na uporabnico)
+- [x] **T9 – Končno preverjanje**
   - `npm run lint`, `npm test`, `npm run build` v `mcp-server/`; `npm run lint`, `npm test` v `backend/`; `npm run lint`, `npm test`, `npm run build` v `frontend/`
   - Ročno (uporabnica, ob tekočem backendu): ponovni zagon Claude Code → `/mcp` pokaže `nailbabe`; klic `search_salons`, `get_salon`, `list_my_services`; `create_service` zahteva potrditev, nova storitev vidna v `list_my_services`
   - Osnutek opisa PR (`docs/specs/003-mcp-streznik/pr-description.md`)
   - Rezultati (2026-12-07): `mcp-server/` lint ✅, test ✅ (4 datoteke, 100 testov; pokritost 100 % vrstic), build ✅; `backend/` lint ✅, test ✅ (71); `frontend/` lint ✅ (obstoječa opozorila, brez napak), test ✅ (52), build ✅.
   - Dejanski zagon prek stdio (SDK `StdioClientTransport`, lokalni backend, agentov račun): štiri orodja in vir na seznamu; `list_my_services` → `{ "services": [] }`; `search_salons` z `name: "Agent"` najde *»Agent Test Salon«*; `get_salon` vrne profil z `artists` in `services`; neobstoječ UUID → `NailBabe API error (404): Salon not found`; brez poverilnic → `Missing environment variables: …`. `create_service` ni bil poklican – preveri ga uporabnica v Claude Code (potrditveno okno).
+  - Demo v Claude Code (2026-12-07, strežnik `nailbabe` povezan v seji): naloga *»Poišči salon Agent Test Salon, pokaži njegov profil in storitve mojega salona. Nato v moj salon dodaj storitev Test MCP, 30 minut, 12.50 €, kategorija 2, in preveri, da je dodana.«* → 6 klicev orodij: `search_salons` (najde *Agent Test Salon*), `list_my_services` (`[]`), `get_salon` (0 artistov, 0 storitev) brez vprašanja; `create_service` (`Test MCP`, 30, 12.5, 2) **s potrditvijo uporabnice** → 201 *»Service created successfully«*, cena `"12.50"`; `list_my_services` in `get_salon` nato vsebujeta *Test MCP* (SK-1, SK-4, SK-5).
