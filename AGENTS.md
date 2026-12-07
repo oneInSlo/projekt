@@ -118,4 +118,4 @@ Po vsakem `Edit`/`Write` datoteke v `backend/` (`.js`) ali `frontend/src/` (`.ts
 
 ## MCP (`.mcp.json`)
 
-- `playwright` – brskalnik za preverjanje delovanja UI. Pred uporabo morata teči backend (`:3000`) in frontend (`:5173`) – zaženi ju uporabnik; če ne tečeta, ga prosi za zagon. Brskalnik sme dostopati samo do `localhost:5173` in `localhost:3000`, profil je začasen (`--isolated`). Za prijavo uporabi testni račun, ki ti ga da uporabnik – gesel ne zapisuj v datoteke.
+- `playwright` – brskalnik za preverjanje delovanja UI. Uporablja Microsoft Edge (`--browser msedge`), ker Chrome ni nujno nameščen; brskalnika ne nameščaj sam. Pred uporabo morata teči backend (`:3000`) in frontend (`:5173`) – zaženi ju uporabnik; če ne tečeta, ga prosi za zagon. Brskalnik sme dostopati samo do `localhost:5173` in `localhost:3000`, profil je začasen (`--isolated`). Za prijavo uporabi testni račun, ki ti ga da uporabnik – gesel ne zapisuj v datoteke.

@@ -8,6 +8,8 @@
         "npx",
         "-y",
         "@playwright/mcp@latest",
+        "--browser",
+        "msedge",
         "--isolated",
         "--allowed-origins",
         "http://localhost:5173;http://localhost:3000"

@@ -129,6 +129,8 @@ Primer naloge za agenta: *»Razvij US-03 po skillu feature-spec.«*
 
 Konfiguracija `.mcp.json` je pripravljena za Windows (`cmd /c npx …`). Na macOS in Linuxu odstranite `"cmd", "/c"` in kot ukaz uporabite neposredno `npx`.
 
+Playwright MCP uporablja brskalnik **Microsoft Edge** (`--browser msedge`), ker je na Windows nameščen privzeto, Google Chrome (privzeti brskalnik Playwrighta) pa ni nujno nameščen. Če Edga nimate, nastavite drug nameščen brskalnik (npr. `chrome`) ali namestite Playwrightov Chromium (`npx playwright install chromium` in `--browser chromium`).
+
 ## CI/CD cevovod
 
 Cevovod je definiran v [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) in se sproži ob vsakem pull requestu v vejo `main` ter ob vsakem pushu na `main`. Spremembe se razvijajo v ločenih vejah in v `main` združujejo prek pull requestov; zaščita veje `main` zahteva uspešne preverbe `lint`, `build` in `test`.
