@@ -72,11 +72,11 @@ Načrt: [plan.md](plan.md)
     - Napake v konzoli: samo namerno zavrnjene zahteve (400/401/403/500) in znana napaka Base UI `nativeButton` na *»Ogled profila«* v `dashboard.tsx` (izven obsega, zabeležena v 001).
     - Opažanje: nova storitev se v seznamu na strani storitev doda na konec; po ponovnem nalaganju je seznam razvrščen po kategoriji in nazivu (kot na profilu).
 
-- [ ] **T10 – Dokumentacija**
+- [x] **T10 – Dokumentacija**
   - Datoteke: `docs/07-pregled-projekta.md` (vrstica v *Posodobitve po prevzemu*; razdelki 1–3 ostanejo nespremenjeni), `docs/specs/002-storitve-salona/tasks.md` (odkljukane naloge)
   - ADR 0009 in dopolnitev skilla `write-tests` (U+00A0) sta že zapisana v fazi spec/plan.
   - Commit: `docs: posodobljen pregled projekta za US-04`
 
-- [ ] **T11 – Končno preverjanje in osnutek PR**
+- [x] **T11 – Končno preverjanje in osnutek PR**
   - `npm run lint` in `npm test` v `backend/`; `npm run lint`, `npm test` in `npm run build` v `frontend/` (AGENTS.md)
   - Osnutek opisa PR po `templates/pr-description.md`, z razdelkom *Posegi* (ADR za šifrant kategorij, SK-4 iz 001 nadomeščen za storitve, pravilo U+00A0 v skillu `write-tests`).
