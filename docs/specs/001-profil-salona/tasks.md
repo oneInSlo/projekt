@@ -45,10 +45,15 @@ Baza: brez sprememb (glej plan), zato ni naloge za migracijo.
   - Preverjanje: `npm run lint`, `npm test` in `npm run build` v `frontend/`
   - Commit: `feat: stran profila salona`
 
-- [ ] **T7 – Ročno preverjanje (Playwright MCP)** (SK-1–SK-9)
+- [x] **T7 – Ročno preverjanje (Playwright MCP)** (SK-1–SK-9)
   - Pogoj: uporabnica zažene bazo, backend (`:3000`) in frontend (`:5173`) ter da testni račun stranke.
   - Scenariji: klik *»Ogled profila«* iz iskanja (SK-1); salon s polnimi podatki in artisti (SK-2, SK-3); prazni razdelki storitev, delovnega časa in galerije (SK-4); salon brez slike/opisa/kontakta/artistov (SK-5); neobstoječ in neveljaven ID (SK-6); odgovor API-ja v zavihku omrežja brez zasebnih podatkov (SK-7); odjavljen uporabnik → `/login` (SK-8); ustavljena baza → besedilo SK-9 (SK-9); konzola brez napak; iskanje še vedno deluje (vrstni red poti).
   - Če katerega od podatkov (npr. salon brez slike ali neaktiven artist) ni v lokalni bazi, ga uporabnica pripravi ali se scenarij označi kot nepreverjen.
+  - Rezultat (2026-12-07, Edge prek Playwright MCP, trije saloni v lokalni bazi):
+    - SK-1, SK-2, SK-4, SK-6, SK-8, SK-9 in delovanje iskanja preverjeni na pravih podatkih. SK-9: baza ustavljena po prijavi, odprt profil z navigacijo v aplikaciji (ob ponovnem nalaganju strani `/users/refresh` brez baze vrne 500 in odjavi uporabnika).
+    - SK-3 in SK-5 (artisti, manjkajoč opis in kontakt, slika, ki se ne naloži): v bazi ni ustreznih podatkov, zato je bil odgovor `GET /salons/:id` prestrežen v brskalniku (`page.route`). Izločanje neaktivnih artistov pokriva samo backend unit test. *»Salon nima slike«* preverjen tudi na pravih podatkih.
+    - SK-7: odgovor brez `manager_id`; stolpce artistov pokriva unit test (v bazi ni artistov).
+    - Popravek med preverjanjem: *»Nazaj na iskanje«* je bil `Button` z `render={<Link />}`, kar je v konzoli sprožilo napako Base UI (`nativeButton`); zamenjan s pravim `Link` z razredi `cn(buttonVariants({ variant: "outline" }))`. Ista obstoječa napaka ostaja na *»Ogled profila«* v `dashboard.tsx` (izven obsega).
 
 - [ ] **T8 – Dokumentacija**
   - Datoteke: `docs/07-pregled-projekta.md` (vrstica v *Posodobitve po prevzemu*; razdelki 1–3 ostanejo nespremenjeni), `docs/specs/001-profil-salona/tasks.md` (odkljukane naloge)

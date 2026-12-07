@@ -1,8 +1,9 @@
 import * as React from "react"
+import { cn } from "cn"
 import { Link, useParams } from "react-router"
 import { AppSidebar } from "../../components/app-sidebar"
 import { ProfileSection } from "../../components/profile-section"
-import { Button } from "../../components/ui/button"
+import { buttonVariants } from "../../components/ui/button"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../components/ui/sidebar"
 import { useAuth } from "../../context/AuthContext"
 import { getSalonProfile, type SalonProfile as SalonProfileData } from "../../lib/api"
@@ -48,9 +49,9 @@ function ContactRow({ label, value }: { label: string; value: string | null }) {
 
 function BackToSearch() {
   return (
-    <Button variant="outline" render={<Link to="/dashboard" />}>
+    <Link to="/dashboard" className={cn(buttonVariants({ variant: "outline" }))}>
       Nazaj na iskanje
-    </Button>
+    </Link>
   )
 }
 
