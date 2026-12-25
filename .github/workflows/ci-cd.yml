@@ -252,7 +252,7 @@ jobs:
         with:
           name: e2e-failed-test-videos
           path: e2e/test-results/**/*.webm
-          retention-days: 14
+          retention-days: 30
           if-no-files-found: ignore
 
       - name: Upload Playwright report
@@ -264,7 +264,7 @@ jobs:
           path: |
             e2e/playwright-report
             e2e/test-results
-          retention-days: 14
+          retention-days: 30
           if-no-files-found: ignore
 
       - name: Comment E2E results on pull request
