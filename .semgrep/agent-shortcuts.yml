@@ -1,0 +1,45 @@
+rules:
+  - id: nailbabe-not-implemented
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Nedokončana implementacija: funkcija vrže napako "not implemented" / "TODO"
+      namesto dejanske logike. Implementiraj funkcionalnost ali jo odstrani.
+    patterns:
+      - pattern: throw new $ERR("$MSG")
+      - metavariable-regex:
+          metavariable: $MSG
+          regex: (?i)(not\s*(yet\s*)?implemented|todo|unimplemented|stub)
+    paths:
+      exclude:
+        - "**/node_modules/**"
+
+  - id: nailbabe-swallowed-promise-rejection
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Prazen .catch() tiho pogoltne napako obljube. Napako obravnavaj
+      (prikaži sporočilo, zabeleži s console.error) ali jo posreduj naprej.
+    pattern-either:
+      - pattern: $PROMISE.catch(() => {})
+      - pattern: $PROMISE.catch(function () {})
+      - pattern: $PROMISE.catch(($E) => {})
+      - pattern: $PROMISE.catch(function ($E) {})
+
+  - id: nailbabe-trivial-test-assertion
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Navidezna asercija primerja vrednost samo s seboj in ne preverja ničesar.
+      Test naj preveri dejanski rezultat kode.
+    pattern-either:
+      - pattern: expect($X).toBe($X)
+      - pattern: expect($X).toEqual($X)
+      - pattern: expect($X).toStrictEqual($X)
+      - pattern: expect(true).toBeTruthy()
+      - pattern: expect(false).toBeFalsy()
+    paths:
+      include:
+        - "*.test.js"
+        - "*.test.ts"
+        - "*.spec.ts"

@@ -1,0 +1,22 @@
+{
+  "threshold": 3,
+  "minTokens": 60,
+  "minLines": 6,
+  "format": ["javascript", "typescript", "tsx"],
+  "reporters": ["console", "html", "markdown"],
+  "output": "megalinter-reports/copy-paste",
+  "absolute": false,
+  "gitignore": true,
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/uploads/**",
+    "**/package-lock.json",
+    "frontend/src/components/ui/**",
+    "megalinter-reports/**",
+    "e2e/playwright-report/**",
+    "e2e/test-results/**",
+    ".git/**"
+  ]
+}
