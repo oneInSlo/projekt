@@ -24,8 +24,7 @@ rules:
       - pattern: $PROMISE.catch(() => {})
       - pattern: $PROMISE.catch(function () {})
       - pattern: $PROMISE.catch(($E) => {})
-      - pattern: $PROMISE.catch(() => undefined)
-      - pattern: $PROMISE.catch(() => null)
+      - pattern: $PROMISE.catch(function ($E) {})
 
   - id: nailbabe-trivial-test-assertion
     languages: [javascript, typescript]

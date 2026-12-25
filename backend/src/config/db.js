@@ -9,7 +9,7 @@ export const pool = new Pool({
   // Neon suspends idle databases; waking one up can take a few seconds.
   connectionTimeoutMillis: 10000,
   ...(process.env.NODE_ENV === 'production' && {
-    ssl: { rejectUnauthorized: false },
+    ssl: true,
   }),
 });
 
