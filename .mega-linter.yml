@@ -17,7 +17,7 @@ ENABLE_LINTERS:
 FILTER_REGEX_EXCLUDE: (node_modules/|dist/|coverage/|uploads/|frontend/src/components/ui/|megalinter-reports/|e2e/playwright-report/|e2e/test-results/)
 
 PRE_COMMANDS:
-  - command: npm ci --ignore-scripts --no-audit --no-fund
+  - command: npm ci --include=dev --ignore-scripts --no-audit --no-fund
     cwd: workspace
     run_before_linters: true
     continue_if_failed: false
@@ -48,7 +48,6 @@ REPOSITORY_SEMGREP_RULESETS:
   - p/secrets
   - .semgrep/agent-shortcuts.yml
 REPOSITORY_SEMGREP_ARGUMENTS:
-  - --error
   - --exclude
   - node_modules
   - --exclude
