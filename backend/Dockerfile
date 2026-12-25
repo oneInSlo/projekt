@@ -5,7 +5,8 @@ FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production
 
-COPY --chown=node:node . .
+COPY . .
+RUN install -d -o node -g node /app/uploads /app/uploads/salons
 
 USER node
 
