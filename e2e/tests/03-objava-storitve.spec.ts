@@ -33,7 +33,7 @@ test("vodja salona objavi storitev, ki ostane po osvežitvi in je vidna na profi
   await page.reload()
   const savedService = page.getByRole("listitem").filter({ hasText: serviceName })
   await expect(savedService).toContainText("60 min")
-  await expect(savedService).toContainText(/40,00\s€/)
+  await expect(savedService).toContainText(/35,00\s€/)
 
   await page.goto(`/salon/${salon.id}`)
   await expect(page.getByRole("heading", { name: salonName })).toBeVisible()

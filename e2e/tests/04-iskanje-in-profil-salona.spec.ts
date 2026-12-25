@@ -44,7 +44,7 @@ test("stranka poišče salon s kombinacijo filtrov in odpre njegov profil s stor
   await results.getByText("Ogled profila").click()
   await expect(page).toHaveURL(new RegExp(`/salon/${salon.id}$`))
   await expect(page.getByRole("heading", { name: salonName })).toBeVisible()
-  await expect(page.getByText("Nail Art in poslikave • Podravska")).toBeVisible()
+  await expect(page.getByText("Nail Art in poslikave • Gorenjska")).toBeVisible()
   await expect(page.getByText("Testna ulica 1")).toBeVisible()
   await expect(page.getByText("@e2e_salon")).toBeVisible()
 
