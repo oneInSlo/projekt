@@ -332,6 +332,37 @@ jobs:
               await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body })
             }
 
+  megalinter:
+    name: megalinter
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: MegaLinter
+        id: ml
+        uses: oxsecurity/megalinter/flavors/javascript@v10.2.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload MegaLinter reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalinter-reports
+          include-hidden-files: true
+          path: |
+            megalinter-reports
+            mega-linter.log
+          retention-days: 30
+          if-no-files-found: ignore
+
   deploy:
     name: deploy
     needs: [lint, build, test, mcp-server, e2e]

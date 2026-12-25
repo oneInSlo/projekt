@@ -134,7 +134,7 @@ Playwright MCP uporablja brskalnik **Microsoft Edge** (`--browser msedge`), ker 
 
 ## CI/CD cevovod
 
-Cevovod je definiran v [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) in se sproži ob vsakem pull requestu v vejo `main` ter ob vsakem pushu na `main`. Spremembe se razvijajo v ločenih vejah in v `main` združujejo prek pull requestov; zaščita veje `main` zahteva uspešne preverbe `lint`, `build`, `test` in `e2e`.
+Cevovod je definiran v [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) in se sproži ob vsakem pull requestu v vejo `main` ter ob vsakem pushu na `main`. Spremembe se razvijajo v ločenih vejah in v `main` združujejo prek pull requestov; zaščita veje `main` zahteva uspešne preverbe `lint`, `build`, `test`, `mcp-server`, `e2e` in `megalinter`.
 
 | Faza | Kaj naredi |
 |---|---|
@@ -143,9 +143,36 @@ Cevovod je definiran v [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.y
 | **test** | Zažene teste z Vitest za backend in frontend ter poročilo o pokritosti kode shrani kot artefakt `coverage-reports`. Če pade kateri koli test, pade cevovod. |
 | **mcp-server** | Lint (oxlint), build (`tsc`) in testi MCP strežnika iz `mcp-server/`. |
 | **e2e** | Zažene PostgreSQL kot service container, izvede migracije, zgradi frontend in požene 5 E2E-testov s Playwright (`e2e/`, Chromium), ki sami zaženeta backend in frontend. Če test pade, pade job; videoposnetki neuspelih testov se naložijo kot artefakt `e2e-failed-test-videos`, HTML poročilo s tracei pa kot `e2e-playwright-report`. Na pull requestu job objavi (in ob naslednjem zagonu posodobi) komentar z rezultati testov in povezavo do videoposnetkov. |
+| **megalinter** | Samo na pull requestu: MegaLinter ([`.mega-linter.yml`](.mega-linter.yml)) s petimi preverjanji (glej [Analiza kode](#analiza-kode-megalinter)). Če katero pade, pade job in pull requesta ni mogoče združiti. Rezultate objavi kot komentar na PR, poročila pa shrani kot artefakt `megalinter-reports`. |
 | **deploy** | Izvede se samo ob pushu na `main` in samo, če uspejo vsi prejšnji jobi. Uporabi artefakte iz joba `build`: zažene migracije baze na Neon, artefakt backenda zapakira v Docker sliko (`ghcr.io`) in jo namesti na Render, artefakt frontenda pa naloži na Netlify. |
 
-Faze `lint`, `build`, `test`, `mcp-server` in `e2e` tečejo vzporedno, `deploy` pa počaka na vse.
+Faze `lint`, `build`, `test`, `mcp-server`, `e2e` in `megalinter` tečejo vzporedno, `deploy` (samo ob pushu na `main`) pa počaka na vse razen `megalinter`, ki ob pushu ne teče.
+
+### Analiza kode (MegaLinter)
+
+MegaLinter (flavor `javascript`, v10.2.0) teče ob pull requestu v `main` z nastavitvijo `VALIDATE_ALL_CODEBASE: false`: linterja ESLint pregledata samo datoteke, spremenjene glede na `main`. Preverjanja na ravni repozitorija (jscpd, Semgrep, Trivy) po zasnovi vedno pregledajo celoten repozitorij.
+
+| Linter (`ENABLE_LINTERS`) | Kaj preverja | Konfiguracija |
+|---|---|---|
+| `JAVASCRIPT_ES` | Backend (`.js`, `.mjs`) | [`eslint.config.js`](eslint.config.js) v korenu |
+| `TYPESCRIPT_ES` | Frontend, MCP strežnik in E2E-testi (`.ts`, `.tsx`) | [`eslint.config.js`](eslint.config.js) v korenu (typescript-eslint) |
+| `COPYPASTE_JSCPD` | Podvojena koda; pade nad 3 % podvojenih vrstic (ob uvedbi 0,88 %). Izločeni so `node_modules`, `dist`, `coverage`, generirane shadcn komponente (`components/ui`), lock datoteke in poročila. | [`.jscpd.json`](.jscpd.json) |
+| `REPOSITORY_SEMGREP` | Varnostna pravila za sklad (`p/javascript`, `p/typescript`, `p/react`, `p/nodejs`, `p/expressjs`, `p/jwt`, `p/secrets`) in lastna pravila za bližnjice agentov | [`.semgrep/agent-shortcuts.yml`](.semgrep/agent-shortcuts.yml) |
+| `REPOSITORY_TRIVY` | Znane ranljivosti v odvisnostih (`package-lock.json` backenda, frontenda, MCP strežnika in E2E); pade pri ranljivosti HIGH ali CRITICAL, za katero obstaja popravek | `.mega-linter.yml` |
+
+Korenski `eslint.config.js` je strožji od linterjev posameznih paketov in je namenjen samo MegaLinterju. Preverja:
+
+- **potencialne napake:** nedosegljiva koda (`no-unreachable`, `no-unreachable-loop`), nepravilna obravnava izjem (`no-unsafe-finally`, `no-useless-catch`, `preserve-caught-error`), `no-promise-executor-return`, `no-self-compare`, `no-constant-binary-expression`;
+- **vzdržljivost:** neuporabljene spremenljivke, kompleksnost funkcij (`complexity` ≤ 15), globina gnezdenja (`max-depth` ≤ 4), število parametrov (`max-params` ≤ 5);
+- **bližnjice agentov:** prazen `catch` (`no-empty`), fokusirani ali preskočeni testi (`test.only`, `.skip`, `.fixme`, `.todo` – `no-restricted-properties`), komentarji `TODO`/`FIXME`/`not implemented` (`no-warning-comments`) in `@ts-ignore` (`@typescript-eslint/ban-ts-comment`). Semgrep dodaja `throw new Error("not implemented")`, prazen `.catch(() => {})` in navidezne asercije v testih (`expect(x).toBe(x)`).
+
+Lokalno (v korenu repozitorija):
+
+```bash
+npm ci
+npm run lint:quality            # ESLint z MegaLinterjevo konfiguracijo nad vso kodo
+npx mega-linter-runner@10.2.0 --flavor javascript   # celoten MegaLinter (potreben Docker)
+```
 
 ### E2E-testi
 

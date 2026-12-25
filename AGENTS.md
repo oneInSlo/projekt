@@ -38,6 +38,7 @@ frontend/src/
   lib/api.ts               # apiFetch() in tipizirane funkcije za klice API-ja
 mcp-server/src/            # lasten MCP strežnik nailbabe (TypeScript, stdio), kliče REST API; testi *.test.ts zraven datotek
 e2e/tests/*.spec.ts        # E2E-testi uporabniških tokov (Playwright); support.ts = pomožne funkcije in priprava podatkov prek API-ja
+eslint.config.js, .mega-linter.yml, .jscpd.json, .semgrep/   # analiza kode za MegaLinter (glej README, razdelek Analiza kode)
 docs/                      # dokumentacija projekta (glej spodaj)
 ```
 
@@ -86,7 +87,8 @@ Preden rečeš, da je naloga končana, **obvezno** poženi in popravi vse napake
 2. `npm run lint`, `npm test` in `npm run build` v `frontend/`, če si spreminjal frontend.
 3. `npm run lint`, `npm test` in `npm run build` v `mcp-server/`, če si spreminjal MCP strežnik.
 4. `npm run lint` in `npm run typecheck` v `e2e/`, če si spreminjal E2E-teste; če si spreminjal uporabniški tok, ki ga pokriva E2E-test, prosi uporabnika, da požene `npm test` v `e2e/` (potrebuje tekoče bazo, backend in frontend).
-5. V povzetku navedi, katere ukaze si pognal in ali so uspeli. Če test pade, tega ne skrivaj.
+5. `npm run lint:quality` v korenu repozitorija (strožja pravila, ki jih v PR preveri MegaLinter: prazen `catch`, `test.only`/`.skip`, `TODO`, kompleksnost …), za vsako spremembo kode. Pravil ne obidi z `eslint-disable` ali `.skip`: težavo odpravi.
+6. V povzetku navedi, katere ukaze si pognal in ali so uspeli. Če test pade, tega ne skrivaj.
 
 Isti koraki tečejo v CI (`.github/workflows/ci-cd.yml`: lint → build → test → deploy; MCP strežnik v ločenem jobu `mcp-server`, E2E-testi v jobu `e2e`), ki mora ostati zelen.
 
