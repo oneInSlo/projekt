@@ -35,6 +35,11 @@ storage/
 # Izhod Playwright MCP (posnetki zaslona, sledi)
 .playwright-mcp/
 
+# Izhod E2E-testov (Playwright)
+e2e/test-results/
+e2e/playwright-report/
+e2e/results.json
+
 # Osebne nastavitve Claude Code (skupne so v .claude/settings.json)
 .claude/settings.local.json
 

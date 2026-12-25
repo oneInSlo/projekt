@@ -134,16 +134,32 @@ Playwright MCP uporablja brskalnik **Microsoft Edge** (`--browser msedge`), ker 
 
 ## CI/CD cevovod
 
-Cevovod je definiran v [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) in se sproži ob vsakem pull requestu v vejo `main` ter ob vsakem pushu na `main`. Spremembe se razvijajo v ločenih vejah in v `main` združujejo prek pull requestov; zaščita veje `main` zahteva uspešne preverbe `lint`, `build` in `test`.
+Cevovod je definiran v [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) in se sproži ob vsakem pull requestu v vejo `main` ter ob vsakem pushu na `main`. Spremembe se razvijajo v ločenih vejah in v `main` združujejo prek pull requestov; zaščita veje `main` zahteva uspešne preverbe `lint`, `build`, `test` in `e2e`.
 
 | Faza | Kaj naredi |
 |---|---|
 | **lint** | Preveri slog in kakovost kode: ESLint za backend (`backend/eslint.config.js`), oxlint za frontend (`frontend/.oxlintrc.json`). Ob napaki job pade. |
 | **build** | Namesti odvisnosti z npm cachingom, preveri sintakso backenda in zgradi frontend (`tsc -b` + `vite build`). Rezultate shrani kot artefakta `frontend-dist` in `backend-build`. |
 | **test** | Zažene teste z Vitest za backend in frontend ter poročilo o pokritosti kode shrani kot artefakt `coverage-reports`. Če pade kateri koli test, pade cevovod. |
-| **deploy** | Izvede se samo ob pushu na `main` in samo, če uspejo `lint`, `build` in `test`. Uporabi artefakte iz joba `build`: zažene migracije baze na Neon, artefakt backenda zapakira v Docker sliko (`ghcr.io`) in jo namesti na Render, artefakt frontenda pa naloži na Netlify. |
+| **mcp-server** | Lint (oxlint), build (`tsc`) in testi MCP strežnika iz `mcp-server/`. |
+| **e2e** | Zažene PostgreSQL kot service container, izvede migracije, zgradi frontend in požene 5 E2E-testov s Playwright (`e2e/`, Chromium), ki sami zaženeta backend in frontend. Če test pade, pade job; videoposnetki neuspelih testov se naložijo kot artefakt `e2e-failed-test-videos`, HTML poročilo s tracei pa kot `e2e-playwright-report`. Na pull requestu job objavi (in ob naslednjem zagonu posodobi) komentar z rezultati testov in povezavo do videoposnetkov. |
+| **deploy** | Izvede se samo ob pushu na `main` in samo, če uspejo vsi prejšnji jobi. Uporabi artefakte iz joba `build`: zažene migracije baze na Neon, artefakt backenda zapakira v Docker sliko (`ghcr.io`) in jo namesti na Render, artefakt frontenda pa naloži na Netlify. |
 
-Faze `lint`, `build` in `test` tečejo vzporedno, `deploy` pa počaka na vse tri.
+Faze `lint`, `build`, `test`, `mcp-server` in `e2e` tečejo vzporedno, `deploy` pa počaka na vse.
+
+### E2E-testi
+
+Testi v [`e2e/tests/`](e2e/tests) pokrivajo glavne uporabniške tokove: registracijo in prijavo stranke, ustvarjanje salona s sliko, objavo storitve, iskanje salona z ogledom profila ter zaščito strani glede na prijavo in vlogo. Vsak test si ustvari lastne uporabnike z unikatnimi e-naslovi, zato jih lahko poganjamo na bazi z obstoječimi podatki.
+
+Lokalni zagon (baza, backend in frontend morajo teči, testi jih uporabijo; brskalnik je Microsoft Edge):
+
+```bash
+cd e2e
+npm ci
+npx playwright install ffmpeg   # samo prvič, za snemanje videa
+npm test
+npm run report                  # HTML poročilo z videi in tracei
+```
 
 ### Okolje za namestitev
 
